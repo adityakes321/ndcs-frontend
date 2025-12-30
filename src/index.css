@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Government Portal Color System - Light Mode */
+    --background: 40 20% 97%;
+    --foreground: 220 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 15%;
+
+    /* Navy Blue - Authority & Trust */
+    --primary: 220 60% 28%;
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 220 60% 22%;
+
+    /* Saffron - Indian Heritage Accent */
+    --secondary: 25 85% 55%;
+    --secondary-foreground: 220 25% 15%;
+    --secondary-hover: 25 85% 48%;
+
+    /* Muted Neutrals */
+    --muted: 40 15% 92%;
+    --muted-foreground: 220 15% 40%;
+
+    /* Forest Green - Success */
+    --accent: 150 50% 40%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Error Red */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Warning Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 25% 15%;
+
+    /* Info Blue */
+    --info: 205 85% 45%;
+    --info-foreground: 0 0% 98%;
+
+    /* Borders & Inputs */
+    --border: 220 15% 85%;
+    --input: 220 15% 85%;
+    --ring: 220 60% 28%;
+
+    /* Sidebar */
+    --sidebar-background: 220 25% 96%;
+    --sidebar-foreground: 220 25% 15%;
+    --sidebar-primary: 220 60% 28%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 40 15% 92%;
+    --sidebar-accent-foreground: 220 25% 15%;
+    --sidebar-border: 220 15% 85%;
+    --sidebar-ring: 220 60% 28%;
+
+    /* Design Tokens */
+    --radius: 0.375rem;
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-subtle: 0 1px 3px 0 hsl(220 25% 15% / 0.1);
+    --shadow-medium: 0 4px 6px -1px hsl(220 25% 15% / 0.1), 0 2px 4px -1px hsl(220 25% 15% / 0.06);
+    --shadow-large: 0 10px 15px -3px hsl(220 25% 15% / 0.1), 0 4px 6px -2px hsl(220 25% 15% / 0.05);
+  }
+
+  .dark {
+    /* Government Portal Color System - Dark Mode */
+    --background: 220 25% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 25% 10%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 25% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    /* Navy Blue - Lighter for dark mode */
+    --primary: 220 50% 65%;
+    --primary-foreground: 220 25% 8%;
+    --primary-hover: 220 50% 70%;
+
+    /* Saffron - Adjusted for dark */
+    --secondary: 25 80% 60%;
+    --secondary-foreground: 220 25% 8%;
+    --secondary-hover: 25 80% 65%;
+
+    /* Muted Neutrals */
+    --muted: 220 20% 15%;
+    --muted-foreground: 220 15% 65%;
+
+    /* Forest Green - Lighter */
+    --accent: 150 45% 50%;
+    --accent-foreground: 220 25% 8%;
+
+    /* Error Red */
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 40 20% 95%;
+
+    /* Warning Amber */
+    --warning: 38 85% 55%;
+    --warning-foreground: 220 25% 8%;
+
+    /* Info Blue */
+    --info: 205 80% 55%;
+    --info-foreground: 220 25% 8%;
+
+    /* Borders & Inputs */
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 220 50% 65%;
+
+    /* Sidebar */
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 220 50% 65%;
+    --sidebar-primary-foreground: 220 25% 8%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 220 50% 65%;
+  }
+
+  /* High Contrast Mode */
+  .high-contrast {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --border: 0 0% 0%;
+    --ring: 0 0% 0%;
+  }
+
+  .high-contrast.dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --border: 0 0% 100%;
+    --ring: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Focus visible improvements for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Skip links */
+  .skip-link {
+    @apply fixed left-4 top-4 z-[9999] -translate-y-20 rounded bg-primary px-4 py-2 text-primary-foreground transition-transform;
+  }
+
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+
+  /* Print styles */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+}
