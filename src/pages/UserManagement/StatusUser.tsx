@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button.tsx";
 import { UserCheck, UserX } from "lucide-react";
 
 interface StatusUserProps {

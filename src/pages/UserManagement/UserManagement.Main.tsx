@@ -1,26 +1,26 @@
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { useToast } from "@/hooks/use-toast";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge.tsx";
+import { useToast } from "@/hooks/use-toast.ts";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table.tsx";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.tsx";
+import { Input } from "@/components/ui/input.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import {
     DropdownMenu,
     DropdownMenuCheckboxItem,
     DropdownMenuContent,
     DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu.tsx";
 import { Search, FileText, Copy, Columns, FileSpreadsheet, Trash2 } from "lucide-react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import * as XLSX from "xlsx";
 
-import UserForm, { User } from "./UserForm";
-import AddUser from "./AddUser";
-import EditUser from "./EditUser";
-import StatusUser from "./StatusUser";
-import DeleteUser from "./DeleteUser";
+import UserForm, { User } from "./UserForm.tsx";
+import AddUser from "./AddUser.tsx";
+import EditUser from "./EditUser.tsx";
+import StatusUser from "./StatusUser.tsx";
+import DeleteUser from "./DeleteUser.tsx";
 
 const MOCK_USERS: User[] = [
     { id: "1", name: "Rajesh Kumar", email: "rajesh.kumar@gov.in", role: "admin", tenant: "Central", status: "active", lastActive: "2 hours ago" },
@@ -171,13 +171,10 @@ export default function UserManagementMain() {
                                             {visibleColumns.actions && (
                                                 <TableCell>
                                                     <div className="flex justify-end gap-1">
-                                                        {/* Use EditUser Component */}
                                                         <EditUser onClick={() => handleEditClick(user)} />
 
-                                                        {/* Use StatusUser Component */}
                                                         <StatusUser status={user.status} onClick={() => handleToggleStatus(user.id, user.status)} />
 
-                                                        {/* Trigger Delete (Inline Button using Trash2) */}
                                                         <Button variant="ghost" size="icon" className="h-8 w-8 text-gray-500 hover:text-red-600" onClick={() => handleDeleteClick(user)}>
                                                             <Trash2 className="h-4 w-4" />
                                                         </Button>

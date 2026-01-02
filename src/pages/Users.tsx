@@ -1,5 +1,5 @@
 
-import UserManagementMain from "@/components/UserManagement/UserManagement.Main";
+import UserManagementMain from "@/pages/UserManagement/UserManagement.Main.tsx";
 
 export default function Users() {
   return (

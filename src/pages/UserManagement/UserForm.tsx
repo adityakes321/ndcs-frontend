@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button.tsx";
+import { useToast } from "@/hooks/use-toast.ts";
 import { X, CheckCircle, Home, ChevronRight } from "lucide-react";
 
-import NameInput from "./NameInput";
-import EmailInput from "./EmailInput";
-import SelectRole from "./SelectRole";
-import SelectTenant from "./SelectTenant";
+import NameInput from "@/components/ui/inputs/NameInput.tsx";
+import EmailInput from "@/components/ui/inputs/EmailInput.tsx";
+
+import SelectDropdown from "@/components/ui/SelectDropdown.tsx";
+import {Roles} from "@/pages/UserManagement/Roles.tsx"
+import {Tenant} from "@/pages/UserManagement/Tenant.tsx";
 
 export interface User {
     id: string;
@@ -118,14 +120,19 @@ export default function UserForm({ initialData, onSave, onCancel }: UserFormProp
                             onChange={(val) => updateField('email', val)}
                         />
 
-                        <SelectRole
+                        <SelectDropdown
+                            label="Role"
                             value={formData.role}
                             onChange={(val) => updateField('role', val)}
+                            options={Roles}
+                            placeholder="-- Select Role --"
                         />
-
-                        <SelectTenant
+                        <SelectDropdown
+                            label="Tenant"
                             value={formData.tenant}
                             onChange={(val) => updateField('tenant', val)}
+                            options={Tenant}
+                            placeholder="-- Select Tenant --"
                         />
 
                     </div>
