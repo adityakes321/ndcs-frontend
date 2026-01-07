@@ -46,3 +46,7 @@ build/
 
 # Text files (as requested)
 *.txt
+
+# Markdown files (as requested)
+*.md
+!README.md
