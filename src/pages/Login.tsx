@@ -6,38 +6,17 @@ import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import Slides from "@/components/constants/Slides";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
+
   const { login } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-
-  const slides = [
-    {
-      image: "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&q=80&w=2000",
-      tag: "INTELLIGENCE SYSTEM",
-      title: "Modernizing the\nCoastal Horizon.",
-      description: "Real-time vessel tracking and national maritime data synchronization."
-    },
-    {
-      image: "https://images.unsplash.com/photo-1524522173746-f628baad3644?auto=format&fit=crop&q=80&w=2000",
-      tag: "DATA INFRASTRUCTURE",
-      title: "Built for the\nNext Generation.",
-      description: "A secure, unified database for every port and terminal across the coastline."
-    }
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [slides.length]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,31 +43,8 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen">
-      {/* Left Hero Section */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        {slides.map((slide, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ${
-              index === currentSlide ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{ backgroundImage: `url("${slide.image}")` }}
-          >
-            <div className="absolute inset-0 bg-black/40" />
-            <div className="relative z-10 flex flex-col justify-center px-12 text-white h-full">
-              <div className="mb-8">
-                <p className="text-sm font-medium tracking-wider uppercase opacity-90">{slide.tag}</p>
-              </div>
-              <h1 className="text-5xl font-bold leading-tight mb-6 whitespace-pre-line">
-                {slide.title}
-              </h1>
-              <p className="text-lg opacity-90 max-w-md">
-                {slide.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
+      {/* Left Hero Section - Using Slides Component */}
+      <Slides />
 
       {/* Right Form Section */}
       <div className="flex-1 lg:w-1/2 flex flex-col">
@@ -150,7 +106,7 @@ export default function Login() {
 
               <Button 
                 type="submit" 
-                className="group w-full h-12 bg-black hover:bg-gray-800 text-white font-medium transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg" 
+                className="group w-full h-12 bg-violet-600 hover:bg-violet-700 text-white font-medium transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg" 
                 disabled={loading}
               >
                 {loading ? "Signing in..." : (
