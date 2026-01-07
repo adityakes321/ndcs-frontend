@@ -26,7 +26,7 @@ export default function Landing() {
               Government of India | भारत सरकार
             </Badge>
             <h1 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">
-              Digital Government Portal
+              NDCS
             </h1>
             <p className="mb-8 text-lg opacity-90 sm:text-xl">
               Access government services, information, and resources in one unified platform.

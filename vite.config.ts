@@ -6,6 +6,9 @@ export default defineConfig({
   server: {
     host: "::",
     port: 8080,
+    watch: {
+      usePolling: true,
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:4000',
