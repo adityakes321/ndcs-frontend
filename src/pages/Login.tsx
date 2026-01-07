@@ -24,18 +24,20 @@ export default function Login() {
     setLoading(true);
 
     try {
-      await login(email, password);
+      const requires2FA = await login(email, password);
+
+      if (requires2FA) {
+        navigate("/verify-2fa");
+        return;
+      }
+
       toast({
         title: "Login Successful",
         description: "Welcome back to the Government Portal",
       });
       navigate("/dashboard");
     } catch (err: any) {
-      if (err.message === "2FA_REQUIRED") {
-        navigate("/verify-2fa");
-      } else {
-        setError(err.message || "Invalid email or password");
-      }
+      setError(err.message || "Invalid email or password");
     } finally {
       setLoading(false);
     }
