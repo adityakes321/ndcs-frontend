@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -7,12 +7,14 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import Slides from "@/components/constants/Slides";
+import Captcha from "@/components/constants/Captcha";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -21,6 +23,12 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    
+    if (!captchaToken) {
+      setError("Please complete the captcha verification");
+      return;
+    }
+    
     setLoading(true);
 
     try {
@@ -67,8 +75,7 @@ export default function Login() {
         {/* Form */}
         <div className="flex-1 flex flex-col justify-center px-8 py-12">
           <div className="max-w-sm mx-auto w-full">
-            <h1 className="text-3xl font-bold mb-2">Welcome back</h1>
-            <p className="text-gray-600 mb-8">Enter your credentials to manage your fleet data.</p>
+            <h1 className="text-3xl font-bold mb-2">Welcome back</h1>          
 
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
@@ -103,6 +110,15 @@ export default function Login() {
                   className="h-12 border-gray-200 focus:border-gray-400"
                 />
               </div>
+
+              <Captcha
+                siteKey={import.meta.env.VITE_CLOUDFLARE_SITE_KEY || "1x00000000000000000000AA"}
+                onVerify={(token) => setCaptchaToken(token)}
+                onError={() => {
+                  setCaptchaToken("");
+                  setError("Captcha verification failed. Please try again.");
+                }}
+              />
 
               <Button 
                 type="submit" 

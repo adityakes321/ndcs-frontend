@@ -3,7 +3,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
-  Search,
   FileText,
   Users,
   Shield,
@@ -46,22 +45,6 @@ export default function Landing() {
           </div>
         </div>
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_120%,rgba(255,255,255,0.1),transparent)]" />
-      </section>
-
-      {/* Search Section */}
-      <section className="border-b bg-card py-8">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-2xl">
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                type="search"
-                placeholder="Search for services, information, or documents..."
-                className="h-14 pl-12 pr-4 text-base"
-              />
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* Quick Links */}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import  { useState, useEffect } from "react";
 
 const slidesData = [
   {
@@ -14,7 +14,7 @@ const slidesData = [
     description: "A secure, unified database for every port and terminal across the coastline."
   }
 ];
-
+ 
 const Slides = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 

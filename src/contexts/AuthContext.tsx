@@ -88,7 +88,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [user]);
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string,) => {
     // Mock login - check if user exists
     const mockUser = MOCK_USERS[email];
     if (mockUser && password === "password") {
