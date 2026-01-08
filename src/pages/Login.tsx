@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -6,42 +6,29 @@ import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import Slides from "@/components/constants/Slides";
+import Captcha from "@/components/constants/Captcha";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [captchaToken, setCaptchaToken] = useState("");
+
   const { login } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const slides = [
-    {
-      image: "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&q=80&w=2000",
-      tag: "INTELLIGENCE SYSTEM",
-      title: "Modernizing the\nCoastal Horizon.",
-      description: "Real-time vessel tracking and national maritime data synchronization."
-    },
-    {
-      image: "https://images.unsplash.com/photo-1524522173746-f628baad3644?auto=format&fit=crop&q=80&w=2000",
-      tag: "DATA INFRASTRUCTURE",
-      title: "Built for the\nNext Generation.",
-      description: "A secure, unified database for every port and terminal across the coastline."
-    }
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [slides.length]);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    
+    if (!captchaToken) {
+      setError("Please complete the captcha verification");
+      return;
+    }
+    
     setLoading(true);
 
     try {
@@ -66,31 +53,8 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen">
-      {/* Left Hero Section */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        {slides.map((slide, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ${
-              index === currentSlide ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{ backgroundImage: `url("${slide.image}")` }}
-          >
-            <div className="absolute inset-0 bg-black/40" />
-            <div className="relative z-10 flex flex-col justify-center px-12 text-white h-full">
-              <div className="mb-8">
-                <p className="text-sm font-medium tracking-wider uppercase opacity-90">{slide.tag}</p>
-              </div>
-              <h1 className="text-5xl font-bold leading-tight mb-6 whitespace-pre-line">
-                {slide.title}
-              </h1>
-              <p className="text-lg opacity-90 max-w-md">
-                {slide.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
+      {/* Left Hero Section - Using Slides Component */}
+      <Slides />
 
       {/* Right Form Section */}
       <div className="flex-1 lg:w-1/2 flex flex-col">
@@ -113,8 +77,7 @@ export default function Login() {
         {/* Form */}
         <div className="flex-1 flex flex-col justify-center px-8 py-12">
           <div className="max-w-sm mx-auto w-full">
-            <h1 className="text-3xl font-bold mb-2">Welcome back</h1>
-            <p className="text-gray-600 mb-8">Enter your credentials to manage your fleet data.</p>
+            <h1 className="text-3xl font-bold mb-2">Welcome back</h1>          
 
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
@@ -150,9 +113,18 @@ export default function Login() {
                 />
               </div>
 
+              <Captcha
+                siteKey={import.meta.env.VITE_CLOUDFLARE_SITE_KEY || "1x00000000000000000000AA"}
+                onVerify={(token) => setCaptchaToken(token)}
+                onError={() => {
+                  setCaptchaToken("");
+                  setError("Captcha verification failed. Please try again.");
+                }}
+              />
+
               <Button 
                 type="submit" 
-                className="group w-full h-12 bg-black hover:bg-gray-800 text-white font-medium transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg" 
+                className="group w-full h-12 bg-violet-600 hover:bg-violet-700 text-white font-medium transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg" 
                 disabled={loading}
               >
                 {loading ? "Signing in..." : (
