@@ -46,7 +46,7 @@ export function Header({ onMenuClick }: HeaderProps) {
             <span className="text-lg font-bold" aria-hidden="true">Gov</span>
           </div>
           <div className="hidden sm:block">
-            <h1 className="text-lg font-semibold text-foreground">Government Portal</h1>
+            <h1 className="text-lg font-semibold text-foreground">National Database of Coastal Shipping</h1>
             <p className="text-xs text-muted-foreground">भारत सरकार | Government of India</p>
           </div>
         </div>
@@ -90,7 +90,7 @@ export function Header({ onMenuClick }: HeaderProps) {
                 <User className="h-5 w-5" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuContent align="end" className="w-56" >
               <DropdownMenuLabel>
                 <div className="flex flex-col space-y-1">
                   <p className="text-sm font-medium">{user?.name}</p>
@@ -110,7 +110,7 @@ export function Header({ onMenuClick }: HeaderProps) {
                 Settings
               </DropdownMenuItem>
               {user?.tenants && user.tenants.length > 1 && (
-                <DropdownMenuItem onClick={() => navigate("/tenant-switch")}>
+                <DropdownMenuItem onClick={() => navigate("/tenant-switch")} >
                   <Globe className="mr-2 h-4 w-4" />
                   Switch Organization
                 </DropdownMenuItem>
