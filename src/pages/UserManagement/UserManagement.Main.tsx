@@ -110,7 +110,7 @@ export default function UserManagementMain() {
             {currentView === "list" && (
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shrink-0">
                     <div>
-                        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900">User Management</h1>
+                        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">User Management</h1>
                         <p className="text-sm md:text-base text-muted-foreground mt-1">Manage system users, access roles, and permissions.</p>
                     </div>
                     <AddUser onClick={handleAddClick} />
@@ -132,32 +132,32 @@ export default function UserManagementMain() {
                         <CardDescription>Showing {filteredUsers.length} active records</CardDescription>
                     </CardHeader>
                     <CardContent className="flex-1 flex flex-col min-h-0">
-                        <div className="flex flex-col md:flex-row gap-4 mb-6 justify-between items-start md:items-center bg-gray-50/50 p-3 rounded-lg border border-gray-100">
-                            <div className="relative w-full md:w-80">
-                                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-                                <Input placeholder="Search..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-9 bg-white" />
+<div className="flex flex-col md:flex-row gap-4 mb-6 justify-between items-start md:items-center bg-gray-50/50 dark:bg-slate-900/50 p-3 rounded-lg border border-gray-100 dark:border-slate-800">                         
+<div className="relative w-full md:w-80">
+                                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                                <Input placeholder="Search..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-9 bg-white dark:bg-slate-950 dark:text-white dark:border-slate-700" />
                             </div>
                             <div className="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
-                                <Button variant="outline" size="sm" onClick={handleExportClipboard}><Copy className="mr-2 h-4 w-4" /> Copy</Button>
-                                <Button variant="outline" size="sm" onClick={handleExportPDF}><FileText className="mr-2 h-4 w-4" /> PDF</Button>
-                                <Button variant="outline" size="sm" onClick={handleExportExcel}><FileSpreadsheet className="mr-2 h-4 w-4" /> Excel</Button>
-                                <DropdownMenu>
-                                    <DropdownMenuTrigger asChild><Button variant="outline" size="sm"><Columns className="mr-2 h-4 w-4" /> Columns</Button></DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end">{Object.keys(visibleColumns).map(col => (<DropdownMenuCheckboxItem key={col} checked={visibleColumns[col as keyof typeof visibleColumns]} onCheckedChange={(val) => setVisibleColumns({ ...visibleColumns, [col]: !!val })}>{col.toUpperCase()}</DropdownMenuCheckboxItem>))}</DropdownMenuContent>
+                                <Button variant="outline" size="sm" className="hover:text-white hover:bg-[#244855]" onClick={handleExportClipboard}><Copy className="mr-2 h-4 w-4 hover:text-white hover:bg-[#90AEAD]" /> Copy</Button>
+                                <Button variant="outline" size="sm" className="hover:text-white hover:bg-[#244855]" onClick={handleExportPDF}><FileText className="mr-2 h-4 w-4" /> PDF</Button>
+                                <Button variant="outline" size="sm" className="hover:text-white hover:bg-[#244855]" onClick={handleExportExcel}><FileSpreadsheet className="mr-2 h-4 w-4" /> Excel</Button>
+                                <DropdownMenu >
+                                    <DropdownMenuTrigger className="hover:text-white hover:bg-[#244855]" asChild><Button variant="outline" size="sm"><Columns className="mr-2 h-4 w-4" /> Columns</Button></DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end">{Object.keys(visibleColumns).map(col => (<DropdownMenuCheckboxItem key={col} checked={visibleColumns[col as keyof typeof visibleColumns]} className=" focus:text-white focus:bg-[#244855]" onCheckedChange={(val) => setVisibleColumns({ ...visibleColumns, [col]: !!val })}>{col.toUpperCase()}</DropdownMenuCheckboxItem>))}</DropdownMenuContent>
                                 </DropdownMenu>
                             </div>
                         </div>
 
                         <div className="rounded-md border border-gray-200 overflow-x-auto">
                             <Table className="min-w-[800px]">
-                                <TableHeader className="bg-gray-50">
-                                    <TableRow>
-                                        {visibleColumns.name && <TableHead>Name</TableHead>}
-                                        {visibleColumns.email && <TableHead>Email</TableHead>}
-                                        {visibleColumns.role && <TableHead>Role</TableHead>}
-                                        {visibleColumns.tenant && <TableHead>Tenant</TableHead>}
-                                        {visibleColumns.status && <TableHead>Status</TableHead>}
-                                        {visibleColumns.actions && <TableHead className="text-right">Actions</TableHead>}
+<TableHeader className="bg-gray-50 dark:bg-slate-900">
+                                        <TableRow>
+                                       {visibleColumns.name && <TableHead className="dark:text-gray-300">Name</TableHead>}
+                {visibleColumns.email && <TableHead className="dark:text-gray-300">Email</TableHead>}
+                {visibleColumns.role && <TableHead className="dark:text-gray-300">Role</TableHead>}
+                {visibleColumns.tenant && <TableHead className="dark:text-gray-300">Tenant</TableHead>}
+                {visibleColumns.status && <TableHead className="dark:text-gray-300">Status</TableHead>}
+                {visibleColumns.actions && <TableHead className="text-right dark:text-gray-300">Actions</TableHead>}
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -167,17 +167,27 @@ export default function UserManagementMain() {
                                             {visibleColumns.email && <TableCell>{user.email}</TableCell>}
                                             {visibleColumns.role && <TableCell><Badge variant="outline" className="capitalize">{user.role.replace("_", " ")}</Badge></TableCell>}
                                             {visibleColumns.tenant && <TableCell>{user.tenant}</TableCell>}
-                                            {visibleColumns.status && <TableCell><Badge className={user.status === "active" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"}>{user.status}</Badge></TableCell>}
-                                            {visibleColumns.actions && (
+                                            {visibleColumns.status && (
+                                                <TableCell>
+                                                    <Badge
+                                                        className={`text-sm px-3 py-1 rounded-full ${user.status === "active"
+                                                                ? "bg-[#90AEAD] text-white"
+                                                                : "bg-gray-100 text-gray-700"
+                                                            }`}
+                                                    >
+                                                        {user.status}
+                                                    </Badge>
+                                                </TableCell>
+                                            )}                                            {visibleColumns.actions && (
                                                 <TableCell>
                                                     <div className="flex justify-end gap-1">
                                                         <EditUser onClick={() => handleEditClick(user)} />
 
                                                         <StatusUser status={user.status} onClick={() => handleToggleStatus(user.id, user.status)} />
 
-                                                        <Button variant="ghost" size="icon" className="h-8 w-8 text-gray-500 hover:text-red-600" onClick={() => handleDeleteClick(user)}>
-                                                            <Trash2 className="h-4 w-4" />
-                                                        </Button>
+                                                        <button className="p-2 rounded-md transition-colors hover:bg-[#E64833] group" onClick={() => handleDeleteClick(user)} aria-label="Delete User">
+                                                            <Trash2 className="h-4 w-4 group-hover:text-white" />
+                                                        </button>
                                                     </div>
                                                 </TableCell>
                                             )}

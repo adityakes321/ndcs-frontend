@@ -11,7 +11,12 @@ export default function StatusUser({ status, onClick }: StatusUserProps) {
         <Button
             variant="ghost"
             size="icon"
-            className={`h-8 w-8 ${status === 'active' ? 'text-orange-600 hover:text-orange-700' : 'text-green-600 hover:text-green-700'}`}
+            // Fixed the hover:bg syntax by adding '-' and '#'
+            className={`h-8 w-8 transition-colors ${
+                status === 'active' 
+                    ? 'text-orange-600 hover:text-white hover:bg-[#244855]' // Light red/orange tint bg
+                    : 'text-green-600 hover:text-white hover:bg-[#244855]'   // Light green tint bg
+            }`}
             onClick={onClick}
             title={status === 'active' ? "Deactivate User" : "Activate User"}
         >

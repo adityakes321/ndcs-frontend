@@ -8,7 +8,7 @@ interface AddUserProps {
 export default function AddUser({ onClick }: AddUserProps) {
     return (
         <Button
-            className="w-full md:w-auto bg-[#0066cc] hover:bg-[#0052a3] shadow-md h-10 px-6"
+            className="w-full md:w-auto bg-[#244855] hover:bg-[#90AEAD] text-white flexshadow-md h-10 px-6"
             onClick={onClick}
         >
             <Plus className="mr-2 h-4 w-4" /> Add User

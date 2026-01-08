@@ -8,19 +8,22 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { NotificationProvider } from "@/contexts/NotificationContext";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import MajorAndNonMajorPorts from "./pages/MasterManagement/GroupA";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Verify2FA from "./pages/Verify2FA";
 import Dashboard from "./pages/Dashboard";
-import Users from "./pages/Users";
-import Content from "./pages/Content";
+import UserManagementMain from "./pages/UserManagement/UserManagement.Main";
+import Content from "./pages/RoleManagement";
 import Notifications from "./pages/Notifications";
 import Settings from "./pages/Settings";
 import Help from "./pages/Help";
 import Accessibility from "./pages/Accessibility";
 import NotFound from "./pages/NotFound";
-
+import Profile from "./pages/Profile";
+import NonPortOrganization from "./pages/MasterManagement/GroupB";
+import IndianStates from "./pages/MasterManagement/GroupC";
 const queryClient = new QueryClient();
 
 function AppRoutes() {
@@ -55,17 +58,57 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/users"
+        path="/users-Management"
         element={
           <ProtectedRoute allowedRoles={["admin", "moderator"]}>
             <AppLayout>
-              <Users />
+              <UserManagementMain />
             </AppLayout>
           </ProtectedRoute>
         }
       />
       <Route
-        path="/content"
+        path="/profile"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "moderator"]}>
+            <AppLayout>
+              <Profile />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/Master-Management/Major-And-Non-Major-Ports"
+        element={
+          <ProtectedRoute allowedRoles={["admin"]}>
+            <AppLayout>
+              <MajorAndNonMajorPorts />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/Master-Management/Non-Port-Organization" 
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <NonPortOrganization />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/Master-Management/Indian-States"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <IndianStates />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/Role-Management"
         element={
           <ProtectedRoute>
             <AppLayout>
