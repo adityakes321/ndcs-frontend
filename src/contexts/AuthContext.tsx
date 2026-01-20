@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode, useEffect, useCallback } from "react";
+import { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import { authService } from "@/services/auth.service";
 import { tokenUtils } from "@/utils/token";
 
@@ -30,7 +30,7 @@ interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<boolean>; // Returns true if 2FA needed
+  login: (email: string, password: string, captchaToken?: string) => Promise<boolean>; // Returns true if 2FA needed
   logout: () => Promise<void>;
   register: (data: RegisterData) => Promise<void>;
   verify2FA: (code: string) => Promise<void>;
@@ -51,8 +51,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const accessToken = tokenUtils.getAccessToken();
         if (accessToken) {
           const response = await authService.getCurrentUser();
-          if (response && response.success) {
-            setUser(response.data.user);
+          if (response && (response as any).success) {
+            setUser((response as any).data.user);
           }
         }
       } catch (error) {
@@ -66,10 +66,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     initAuth();
   }, []);
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string, captchaToken?: string) => {
     setIsLoading(true);
     try {
-      const response = await authService.login(email, password);
+      const response = await authService.login(email, password, captchaToken);
 
       if (response.requires2FA && response.tempToken) {
         setTempToken(response.tempToken);
@@ -118,7 +118,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const response = await authService.verify2FA(code);
 
-      if (response.success) {
+      if ((response as any).success) {
         // After verification, we should refetch 'me' to get full user with real tokens?
         // Or did the backend set the real tokens on verify response?
         // My backend verify-2FA just returns success message.
@@ -145,8 +145,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Ideally I should implement /auth/verify-login-2fa in backend.
 
         const userResponse = await authService.getCurrentUser();
-        if (userResponse.success) {
-          setUser(userResponse.data.user);
+        if ((userResponse as any).success) {
+          setUser((userResponse as any).data.user);
           setTempToken(null);
         }
       }
@@ -161,8 +161,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsLoading(true);
     try {
       const response = await authService.register(data);
-      if (response.success && response.data) {
-        const { user, accessToken, refreshToken } = response.data;
+      if ((response as any).success && (response as any).data) {
+        const { user, accessToken, refreshToken } = (response as any).data;
         tokenUtils.setAccessToken(accessToken);
         tokenUtils.setRefreshToken(refreshToken);
         setUser(user);
@@ -187,8 +187,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsLoading(true);
     try {
       const response = await authService.switchTenant(tenant);
-      if (response.success && response.data) {
-        tokenUtils.setAccessToken(response.data.accessToken);
+      if ((response as any).success && (response as any).data) {
+        tokenUtils.setAccessToken((response as any).data.accessToken);
         // Update user object with new tenant
         if (user) {
           setUser({ ...user, tenant });

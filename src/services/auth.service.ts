@@ -27,8 +27,8 @@ class AuthService extends ApiService {
         super('/auth');
     }
 
-    async login(email: string, password: string): Promise<LoginResponse> {
-        return this.post<LoginResponse>('/login', { email, password });
+    async login(email: string, password: string, captchaToken?: string): Promise<LoginResponse> {
+        return this.post<LoginResponse>('/login', { email, password, captchaToken });
     }
 
     async register(data: RegisterData) {
