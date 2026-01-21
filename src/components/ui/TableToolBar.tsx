@@ -12,11 +12,11 @@ import autoTable from "jspdf-autotable";
 import * as XLSX from "xlsx";
 import { useToast } from "@/hooks/use-toast";
 
-// UPDATED INTERFACE: matches the props you are passing in the main file
+
 interface TableToolbarProps {
-    data: any[];                            // Changed to 'any[]' so it works for Users, Orgs, & Ports
-    searchQuery: string;                    // The search text
-    setSearchQuery: (query: string) => void;// The function to update search text
+    data: any[];
+    searchQuery: string;                   
+    setSearchQuery: (query: string) => void;
     visibleColumns: any;
     setVisibleColumns: any
 }
@@ -31,7 +31,7 @@ export default function TableToolbar({
     
     const { toast } = useToast();
 
-    // --- Export Logic (Updated to be Dynamic for any Data) ---
+    
     
     const handleExportClipboard = () => {
         navigator.clipboard.writeText(JSON.stringify(data));
@@ -45,7 +45,6 @@ export default function TableToolbar({
         }
         const doc = new jsPDF();
         
-        // Dynamically get headers from the first item in the data
         const headers = Object.keys(data[0]).map(key => key.toUpperCase());
         const body = data.map(item => Object.values(item));
 
@@ -59,7 +58,6 @@ export default function TableToolbar({
     const handleExportExcel = () => {
         if (data.length === 0) return;
         
-        // specific mapping is removed so it works for Organization/Port tables too
         const ws = XLSX.utils.json_to_sheet(data);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
