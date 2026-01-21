@@ -119,7 +119,7 @@ export default function Login() {
 
               {/* ✅ Google reCAPTCHA v2 */}
               <Captcha
-                siteKey="6LdAGEosAAAAAO-xRg7ERR_SmAiPfUDLAW9oXBCo"
+                siteKey={import.meta.env.VITE_RECAPTCHA_SITE_KEY || "6LdAGEosAAAAAO-xRg7ERR_SmAiPfUDLAW9oXBCo"}
                 onVerify={(token) => setCaptchaToken(token)}
                 onError={() => {
                   setCaptchaToken("");
