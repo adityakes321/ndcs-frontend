@@ -4,12 +4,8 @@ import {
   Users,
   FileText,
   Settings,
-  BarChart3,
-  MessageSquare,
-  Shield,
-  Home,
   HelpCircle,
-  Bell,
+  Shield,
   Database,
   ChevronDown,
   ChevronRight,
@@ -45,27 +41,42 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
       icon: Users,
       roles: ["admin", "moderator"],
     },
-    
     {
       name: "Master Management",
       icon: Database,
       roles: ["admin"],
       children: [
-    
-        { name: "Group A", href: "/Master-Management/Major-And-Non-Major-Ports" }, 
+        {
+          name: "Group A",
+          children: [
+            {
+              name: "Organizations",
+              href: "/Master-Management/Organizations",
+            },
+          ],
+        },
         { name: "Group B", href: "/Master-Management/Non-Port-Organization" },
         { name: "Group C", href: "/Master-Management/Indian-States" },
       ],
     },
-    // ------------------------------------
+    {
+      name: "License Management",
+      icon: Database,
+      roles: ["admin"],
+      children: [
+        { name: "Vessel Operating License", href: "/License-Management/GroupA" },
+        { name: "Coastal Trade License", href: "/License-Management/GroupB" },
+        { name: "Passenger Vessel License", href: "/License-Management/GroupC" },
+        { name: "Route License", href: "/License-Management/GroupD" },
+        { name: "Special Cargo License", href: "/License-Management/GroupE" },
+      ],
+    },
     {
       name: "Role Management",
       href: "/Role-Management",
       icon: FileText,
       roles: ["admin", "content_manager", "moderator"],
     },
-   
-   
     {
       name: "Settings",
       href: "/settings",
@@ -128,19 +139,58 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
 
                         {isExpanded && (
                           <ul className="mt-1 space-y-1">
-                            {item.children.map((child) => (
-                              <li key={child.name}>
-                                <NavLink
-                                  to={child.href}
-                                  // Increased left padding (pl-12) to align text with parent text
-                                  className="flex items-center gap-3 rounded-md pl-12 pr-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-[#244855] hover:text-white"
-                                  activeClassName="bg-[#90AEAD] text-sidebar-accent-foreground"
-                                >
-                                
-                                  {child.name}
-                                </NavLink>
-                              </li>
-                            ))}
+                            {item.children.map((child) => {
+                              
+                              if (child.children) {
+                                const isChildExpanded = expandedMenus.includes(child.name);
+                                return (
+                                  <li key={child.name}>
+                                    <button
+                                      onClick={(e) => {
+                                        e.stopPropagation(); 
+                                        toggleMenu(child.name);
+                                      }}
+                                      className="flex w-full items-center justify-between gap-3 rounded-md pl-12 pr-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-[#244855] hover:text-white"
+                                    >
+                                      {child.name}
+                                      {isChildExpanded ? (
+                                        <ChevronDown className="h-3 w-3" />
+                                      ) : (
+                                        <ChevronRight className="h-3 w-3" />
+                                      )}
+                                    </button>
+
+                                    {isChildExpanded && (
+                                      <ul className="mt-1 space-y-1">
+                                        {child.children.map((grandChild) => (
+                                          <li key={grandChild.name}>
+                                            <NavLink
+                                              to={grandChild.href}
+                                              className="flex items-center gap-3 rounded-md pl-16 pr-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-[#244855] hover:text-white"
+                                              activeClassName="bg-[#90AEAD] text-sidebar-accent-foreground"
+                                            >
+                                              {grandChild.name}
+                                            </NavLink>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                  </li>
+                                );
+                              }
+
+                              return (
+                                <li key={child.name}>
+                                  <NavLink
+                                    to={child.href}
+                                    className="flex items-center gap-3 rounded-md pl-12 pr-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-[#244855] hover:text-white"
+                                    activeClassName="bg-[#90AEAD] text-sidebar-accent-foreground"
+                                  >
+                                    {child.name}
+                                  </NavLink>
+                                </li>
+                              );
+                            })}
                           </ul>
                         )}
                       </li>
@@ -163,9 +213,10 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
                 })}
             </ul>
           </div>
-
+          
           <Separator />
-
+          
+        
           <div>
             <h2 className="mb-2 px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Support
@@ -185,7 +236,7 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
               ))}
             </ul>
           </div>
-          
+
           <Separator />
 
           <div className="rounded-lg bg-muted p-4">
