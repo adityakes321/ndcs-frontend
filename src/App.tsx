@@ -8,7 +8,7 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { NotificationProvider } from "@/contexts/NotificationContext";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
-import MajorAndNonMajorPorts from "./pages/MasterManagement/GroupA";
+import MajorAndNonMajorPorts from "./pages/MasterManagement/GroupA/Organizations";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -24,6 +24,9 @@ import NotFound from "./pages/NotFound";
 import Profile from "./pages/Profile";
 import NonPortOrganization from "./pages/MasterManagement/GroupB";
 import IndianStates from "./pages/MasterManagement/GroupC";
+import { Group } from "lucide-react";
+import GroupA from "./pages/License Management/GroupA";
+import GroupB from "./pages/License Management/GroupB";
 const queryClient = new QueryClient();
 
 function AppRoutes() {
@@ -78,7 +81,7 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/Master-Management/Major-And-Non-Major-Ports"
+        path="/Master-Management/Organizations"
         element={
           <ProtectedRoute allowedRoles={["admin"]}>
             <AppLayout>
@@ -103,6 +106,26 @@ function AppRoutes() {
           <ProtectedRoute>
             <AppLayout>
               <IndianStates />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+       <Route
+        path="/License-Management/GroupA"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <GroupA/>
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+       <Route
+        path="/License-Management/GroupB"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <GroupB/>
             </AppLayout>
           </ProtectedRoute>
         }

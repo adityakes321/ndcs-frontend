@@ -1,50 +1,91 @@
 import { ChevronRight, Home } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
+const navigation = [
+  { name: "Dashboard", href: "/dashboard" },
+  {
+    name: "Master Management",
+    children: [
+      {
+        name: "Group A",
+        children: [
+          { name: "Organizations", href: "/Master-Management/Organizations" },
+        ],
+      },
+      { name: "Group B", href: "/Master-Management/Non-Port-Organization" },
+      { name: "Group C", href: "/Master-Management/Indian-States" },
+    ],
+  },
+  {
+    name: "License Management",
+    children: [
+      { name: "Vessel Operating License", href: "/License-Management/GroupA" },
+      { name: "Coastal Trade License", href: "/License-Management/GroupB" },
+      { name: "Passenger Vessel License", href: "/License-Management/GroupC" },
+      { name: "Route License", href: "/License-Management/GroupD" },
+      { name: "Special Cargo License", href: "/License-Management/GroupE" },
+    ],
+  },
+  { name: "Role Management", href: "/Role-Management" },
+  { name: "Settings", href: "/settings" },
+];
+
+
+function findBreadcrumbs(menu: any[], pathname: string, trail: any[] = []) {
+  for (const item of menu) {
+    const newTrail = [...trail, item];
+
+ 
+    if (item.href && item.href.toLowerCase() === pathname.toLowerCase()) {
+      return newTrail;
+    }
+
+    if (item.children) {
+      const found = findBreadcrumbs(item.children, pathname, newTrail);
+      if (found) return found;
+    }
+  }
+
+  return null;
+}
+
 export function Breadcrumb() {
   const location = useLocation();
-  const pathSegments = location.pathname.split("/").filter(Boolean);
+  const pathname = location.pathname;
 
-  if (pathSegments.length === 0) return null;
+  const matchedTrail = findBreadcrumbs(navigation, pathname);
 
-  const breadcrumbs = [
-    { name: "Home", path: "/" },
-    ...pathSegments.map((segment, index) => {
-      const path = `/${pathSegments.slice(0, index + 1).join("/")}`;
-      const name = segment
-        .split("-")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
-      return { name, path };
-    }),
-  ];
+  if (!matchedTrail) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center space-x-1 text-sm">
+    <nav
+      aria-label="Breadcrumb"
+      className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground"
+    >
       <Link
         to="/"
-        className="flex items-center text-muted-foreground hover:text-foreground"
+        className="flex items-center gap-1 hover:text-foreground"
         aria-label="Home"
       >
         <Home className="h-4 w-4" />
+        <span className="hidden sm:inline">Home</span>
       </Link>
-      {breadcrumbs.slice(1).map((crumb, index) => (
-        <div key={crumb.path} className="flex items-center">
-          <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-          {index === breadcrumbs.length - 2 ? (
-            <span className="ml-1 font-medium text-foreground" aria-current="page">
-              {crumb.name}
-            </span>
-          ) : (
-            <Link
-              to={crumb.path}
-              className="ml-1 text-muted-foreground hover:text-foreground"
-            >
-              {crumb.name}
-            </Link>
-          )}
-        </div>
-      ))}
+
+      {matchedTrail.map((crumb, index) => {
+        const isLast = index === matchedTrail.length - 1;
+
+        return (
+          <div key={crumb.name} className="flex items-center">
+            <ChevronRight className="h-4 w-4 mx-1" />
+
+            {isLast ? (
+              <span className="font-medium text-foreground">{crumb.name}</span>
+            ) : (
+              <span className="hover:text-foreground">{crumb.name}</span>
+            )}
+          </div>
+        );
+      })}
     </nav>
   );
 }
