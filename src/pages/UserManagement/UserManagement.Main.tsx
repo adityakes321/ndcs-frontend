@@ -123,7 +123,7 @@ const filteredUsers = users.filter((user) =>
         setVisibleColumns={setVisibleColumns}
     />
 
-    {/* FIX: Added 'flex-1' here so it matches the other page */}
+   
     <div className="rounded-md border border-gray-200 overflow-x-auto flex-1">
         <Table className="min-w-[800px]">
             <TableHeader className="bg-gray-50 dark:bg-slate-900 sticky top-0 z-10">
