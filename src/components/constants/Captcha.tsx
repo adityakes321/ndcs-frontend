@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface CaptchaProps {
   siteKey: string;
   onVerify: (token: string) => void;
   onError?: () => void;
+  className?: string;
 }
 
 declare global {
@@ -12,7 +14,7 @@ declare global {
   }
 }
 
-const Captcha = ({ siteKey, onVerify, onError }: CaptchaProps) => {
+const Captcha = ({ siteKey, onVerify, onError, className }: CaptchaProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<number | null>(null);
   const renderedRef = useRef(false); // ✅ CRITICAL FIX
@@ -61,7 +63,7 @@ const Captcha = ({ siteKey, onVerify, onError }: CaptchaProps) => {
     };
   }, [siteKey, onVerify, onError]);
 
-  return <div ref={containerRef} />;
+  return <div ref={containerRef} className={cn("flex justify-start", className)} />;
 };
 
 export default Captcha;

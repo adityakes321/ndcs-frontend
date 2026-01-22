@@ -8,6 +8,7 @@ import { AlertCircle, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import Slides from "@/components/constants/Slides";
 import Captcha from "@/components/constants/Captcha";
+import { DualPortalLogos } from "@/components/layout/DualPortalLogos";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -67,17 +68,17 @@ export default function Login() {
       <Slides />
 
       {/* Right Form Section */}
-      <div className="flex-1 lg:w-1/2 flex flex-col">
+      <div className="flex flex-1 flex-col lg:w-1/2">
         {/* Header */}
-        <div className="flex justify-between items-center p-8 pb-0">
+        <div className="flex items-center justify-between p-8 pb-0">
           <h2 className="text-2xl font-bold">NDCS</h2>
-          <div className="flex border border-gray-200 rounded-lg p-1">
-            <button className="px-4 py-2 text-sm font-medium bg-white border border-gray-300 rounded-md shadow-sm">
+          <div className="flex rounded-lg border border-gray-200 p-1">
+            <button className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium shadow-sm">
               Sign In
             </button>
             <Link
               to="/register"
-              className="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 border border-transparent rounded-md"
+              className="rounded-md border border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700"
             >
               Register
             </Link>
@@ -87,7 +88,7 @@ export default function Login() {
         {/* Form */}
         <div className="flex-1 flex flex-col justify-center px-8 py-12">
           <div className="max-w-sm mx-auto w-full">
-            <h1 className="text-3xl font-bold mb-2">Welcome back</h1>
+            <h1 className="mb-2 text-3xl font-bold">Welcome back</h1>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
@@ -97,39 +98,42 @@ export default function Login() {
                 </Alert>
               )}
 
-              <Input
-                type="email"
-                placeholder="Email Address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                autoComplete="email"
-                className="h-12 border-gray-200 focus:border-gray-400"
-              />
+              <div className="space-y-3">
+                <Input
+                  type="email"
+                  placeholder="Email Address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  autoComplete="email"
+                  className="h-12 border-gray-200 focus:border-gray-400"
+                />
 
-              <Input
-                type="password"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                autoComplete="current-password"
-                className="h-12 border-gray-200 focus:border-gray-400"
-              />
+                <Input
+                  type="password"
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  autoComplete="current-password"
+                  className="h-12 border-gray-200 focus:border-gray-400"
+                />
 
-              {/* ✅ Google reCAPTCHA v2 */}
-              <Captcha
-                siteKey={import.meta.env.VITE_RECAPTCHA_SITE_KEY || "6LdAGEosAAAAAO-xRg7ERR_SmAiPfUDLAW9oXBCo"}
-                onVerify={(token) => setCaptchaToken(token)}
-                onError={() => {
-                  setCaptchaToken("");
-                  setError("Captcha verification failed. Please try again.");
-                }}
-              />
+                {/* ✅ Google reCAPTCHA v2 */}
+                <Captcha
+                  siteKey={import.meta.env.VITE_RECAPTCHA_SITE_KEY || "6LdAGEosAAAAAO-xRg7ERR_SmAiPfUDLAW9oXBCo"}
+                  onVerify={(token) => setCaptchaToken(token)}
+                  onError={() => {
+                    setCaptchaToken("");
+                    setError("Captcha verification failed. Please try again.");
+                  }}
+                  className="w-full"
+                />
+              </div>
 
               <Button
                 type="submit"
-                className="group w-full h-12 bg-violet-600 hover:bg-violet-700 text-white font-medium transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="group h-12 w-full bg-violet-600 text-white font-medium transition-all duration-300 ease-in-out hover:scale-105 hover:bg-violet-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={loading || !captchaToken}
               >
                 {loading ? "Signing in..." : (
@@ -149,6 +153,10 @@ export default function Login() {
                 </Link>
               </div>
             </form>
+
+            <div className="mt-8 flex justify-center">
+              <DualPortalLogos />
+            </div>
           </div>
         </div>
 
