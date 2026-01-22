@@ -36,7 +36,7 @@ export default function Accessibility() {
           </div>
           <p className="text-muted-foreground">
             This portal is designed and developed in compliance with Web Content Accessibility
-            Guidelines (WCAG) 2.1 Level AA, Government of India Guidelines for Web (GIGW) 3.0,
+            Guidelines (WCAG) 2.1 Level AA and GIGW 3.0 accessibility standards,
             and Section 508 standards.
           </p>
         </CardContent>

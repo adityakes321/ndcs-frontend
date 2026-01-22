@@ -59,7 +59,7 @@ export default function Verify2FA() {
       await verify2FA(fullCode);
       toast({
         title: "Verification Successful",
-        description: "Welcome to the Government Portal",
+        description: "Welcome to the National Database of Coastal Shipping",
       });
       navigate("/dashboard");
     } catch (err: any) {
@@ -86,7 +86,7 @@ export default function Verify2FA() {
         <CardHeader className="space-y-1">
           <div className="mb-4 flex justify-center">
             <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <span className="text-2xl font-bold">Gov</span>
+              <span className="text-xl font-bold">NDCS</span>
             </div>
           </div>
           <CardTitle className="text-center text-2xl">Two-Factor Authentication</CardTitle>

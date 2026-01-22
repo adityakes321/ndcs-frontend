@@ -45,7 +45,7 @@ export default function Login() {
 
       toast({
         title: "Login Successful",
-        description: "Welcome back to the Government Portal",
+        description: "Welcome back to the National Database of Coastal Shipping",
       });
 
       navigate("/dashboard");

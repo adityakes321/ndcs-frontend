@@ -8,7 +8,7 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Government Portal Color System - Light Mode */
+    /* NDCS Portal Color System - Light Mode */
     --background: 40 20% 97%;
     --foreground: 220 25% 15%;
 
@@ -72,7 +72,7 @@ All colors MUST be HSL.
   }
 
   .dark {
-    /* Government Portal Color System - Dark Mode */
+    /* NDCS Portal Color System - Dark Mode */
     --background: 220 25% 8%;
     --foreground: 40 20% 95%;
 

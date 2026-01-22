@@ -73,12 +73,12 @@ export default function Register() {
         <CardHeader className="space-y-1">
           <div className="mb-4 flex justify-center">
             <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <span className="text-2xl font-bold">Gov</span>
+              <span className="text-xl font-bold">NDCS</span>
             </div>
           </div>
           <CardTitle className="text-center text-2xl">Create Account</CardTitle>
           <CardDescription className="text-center">
-            Register for Government Portal access
+            Register for NDCS (National Database of Coastal Shipping) access
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>

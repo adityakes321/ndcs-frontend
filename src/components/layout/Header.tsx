@@ -43,7 +43,7 @@ export function Header({ onMenuClick }: HeaderProps) {
 
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded bg-primary text-primary-foreground">
-            <span className="text-lg font-bold" aria-hidden="true">Gov</span>
+            <span className="text-lg font-bold" aria-hidden="true">NDCS</span>
           </div>
           <div className="hidden sm:block">
             <h1 className="text-lg font-semibold text-foreground">National Database of Coastal Shipping</h1>

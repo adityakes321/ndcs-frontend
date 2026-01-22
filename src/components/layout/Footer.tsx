@@ -99,7 +99,7 @@ export function Footer() {
         <div className="mt-8 border-t pt-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-sm text-muted-foreground">
-              © {currentYear} Government of India. All rights reserved.
+              © {currentYear} NDCS (National Database of Coastal Shipping). All rights reserved.
             </p>
             <div className="flex gap-2 text-sm text-muted-foreground">
               <span>Last Updated: {new Date().toLocaleDateString("en-IN")}</span>

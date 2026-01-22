@@ -22,7 +22,7 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <Badge className="mb-4 bg-secondary text-secondary-foreground" variant="secondary">
-              Government of India | भारत सरकार
+              NDCS | National Database of Coastal Shipping
             </Badge>
             <h1 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">
               National Database of Coastal Shipping
@@ -54,7 +54,7 @@ export default function Landing() {
             {[
               {
                 title: "Public Services",
-                description: "Access essential government services",
+                description: "Access key NDCS coastal shipping services",
                 icon: FileText,
                 href: "/content",
               },
