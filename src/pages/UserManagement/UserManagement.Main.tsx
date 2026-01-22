@@ -114,58 +114,59 @@ const filteredUsers = users.filter((user) =>
                         <CardTitle>All Users</CardTitle>
                         <CardDescription>Showing {filteredUsers.length} active records</CardDescription>
                     </CardHeader>
-                    <CardContent className="flex-1 flex flex-col min-h-0">
-                       <TableToolbar 
-                            data={filteredUsers}
-                            searchQuery={searchQuery}
-                            setSearchQuery={setSearchQuery}
-                            visibleColumns={visibleColumns}
-                            setVisibleColumns={setVisibleColumns}
-                        />
+                  <CardContent className="flex-1 flex flex-col min-h-0">
+    <TableToolbar 
+        data={filteredUsers}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        visibleColumns={visibleColumns}
+        setVisibleColumns={setVisibleColumns}
+    />
 
-                        <div className="rounded-md border border-gray-200 overflow-x-auto">
-                            <Table className="min-w-[800px]">
-<TableHeader className="bg-gray-50 dark:bg-slate-900">
-                                        <TableRow>
-                                       {visibleColumns.name && <TableHead className="dark:text-gray-300">Name</TableHead>}
-                {visibleColumns.email && <TableHead className="dark:text-gray-300">Email</TableHead>}
-                {visibleColumns.role && <TableHead className="dark:text-gray-300">Role</TableHead>}
-                {visibleColumns.tenant && <TableHead className="dark:text-gray-300">Tenant</TableHead>}
-                {visibleColumns.status && <TableHead className="dark:text-gray-300">Status</TableHead>}
-                {visibleColumns.actions && <TableHead className="text-right dark:text-gray-300">Actions</TableHead>}
-                                    </TableRow>
-                                </TableHeader>
-                               <TableBody>
-    {filteredUsers.map((user) => (
-        <TableRow key={user.id}>
-            {visibleColumns.name && <TableCell className="font-medium">{user.name}</TableCell>}
-            {visibleColumns.email && <TableCell>{user.email}</TableCell>}
-            {visibleColumns.role && <TableCell><Badge variant="outline" className="capitalize">{user.role.replace("_", " ")}</Badge></TableCell>}
-            {visibleColumns.tenant && <TableCell>{user.tenant}</TableCell>}
-            {visibleColumns.status && (
-                <TableCell>
-                    <Badge className={`text-sm px-3 py-1 rounded-full ${user.status === "active" ? "bg-[#90AEAD] text-white" : "bg-gray-100 text-gray-700"}`}>
-                        {user.status}
-                    </Badge>
-                </TableCell>
-            )}
-            {visibleColumns.actions && (
-                <TableCell>
-                    <div className="flex justify-end gap-1">
-                        <EditUser onClick={() => handleEditClick(user)} />
-                        <StatusUser status={user.status} onClick={() => handleToggleStatus(user.id, user.status)} />
-                        <button className="p-2 rounded-md transition-colors hover:bg-[#E64833] group" onClick={() => handleDeleteClick(user)} aria-label="Delete User">
-                            <Trash2 className="h-4 w-4 group-hover:text-white" />
-                        </button>
-                    </div>
-                </TableCell>
-            )}
-        </TableRow>
-    ))}
-</TableBody>
-                            </Table>
-                        </div>
-                    </CardContent>
+    {/* FIX: Added 'flex-1' here so it matches the other page */}
+    <div className="rounded-md border border-gray-200 overflow-x-auto flex-1">
+        <Table className="min-w-[800px]">
+            <TableHeader className="bg-gray-50 dark:bg-slate-900 sticky top-0 z-10">
+                <TableRow>
+                    {visibleColumns.name && <TableHead>Name</TableHead>}
+                    {visibleColumns.email && <TableHead>Email</TableHead>}
+                    {visibleColumns.role && <TableHead>Role</TableHead>}
+                    {visibleColumns.tenant && <TableHead>Tenant</TableHead>}
+                    {visibleColumns.status && <TableHead>Status</TableHead>}
+                    {visibleColumns.actions && <TableHead className="text-right">Actions</TableHead>}
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                {filteredUsers.map((user) => (
+                    <TableRow key={user.id}>
+                        {visibleColumns.name && <TableCell className="font-medium">{user.name}</TableCell>}
+                        {visibleColumns.email && <TableCell>{user.email}</TableCell>}
+                        {visibleColumns.role && <TableCell><Badge variant="outline" className="capitalize">{user.role.replace("_", " ")}</Badge></TableCell>}
+                        {visibleColumns.tenant && <TableCell>{user.tenant}</TableCell>}
+                        {visibleColumns.status && (
+                            <TableCell>
+                                <Badge className={`text-sm px-3 py-1 rounded-full ${user.status === "active" ? "bg-[#90AEAD] text-white" : "bg-gray-100 text-gray-700"}`}>
+                                    {user.status}
+                                </Badge>
+                            </TableCell>
+                        )}
+                        {visibleColumns.actions && (
+                            <TableCell>
+                                <div className="flex justify-end gap-1">
+                                    <EditUser onClick={() => handleEditClick(user)} />
+                                    <StatusUser status={user.status} onClick={() => handleToggleStatus(user.id, user.status)} />
+                                    <button className="p-2 rounded-md transition-colors hover:bg-[#E64833] group" onClick={() => handleDeleteClick(user)}>
+                                        <Trash2 className="h-4 w-4 group-hover:text-white" />
+                                    </button>
+                                </div>
+                            </TableCell>
+                        )}
+                    </TableRow>
+                ))}
+            </TableBody>
+        </Table>
+    </div>
+</CardContent>
                 </Card>
             )}
 
