@@ -1,57 +1,67 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 interface CaptchaProps {
+  siteKey: string;
   onVerify: (token: string) => void;
   onError?: () => void;
-  siteKey: string;
 }
 
 declare global {
   interface Window {
-    turnstile: {
-      render: (element: string | HTMLElement, options: any) => string;
-      reset: (widgetId?: string) => void;
-      remove: (widgetId?: string) => void;
-    };
+    grecaptcha?: any;
   }
 }
 
-const Captcha = ({ onVerify, onError, siteKey }: CaptchaProps) => {
-  const captchaRef = useRef<HTMLDivElement>(null);
-  const widgetId = useRef<string | null>(null);
+const Captcha = ({ siteKey, onVerify, onError }: CaptchaProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<number | null>(null);
+  const renderedRef = useRef(false); // ✅ CRITICAL FIX
 
   useEffect(() => {
     const renderCaptcha = () => {
-      if (window.turnstile && captchaRef.current) {
-        widgetId.current = window.turnstile.render(captchaRef.current, {
-          sitekey: siteKey,
-          callback: onVerify,
-          'error-callback': onError,
-        });
+      if (
+        !window.grecaptcha ||
+        !containerRef.current ||
+        renderedRef.current // ✅ prevent double render
+      ) {
+        return;
       }
+
+      renderedRef.current = true;
+
+      widgetIdRef.current = window.grecaptcha.render(containerRef.current, {
+        sitekey: siteKey,
+        callback: (token: string) => {
+          onVerify(token);
+        },
+        "expired-callback": () => {
+          onError?.();
+        },
+        "error-callback": () => {
+          onError?.();
+        },
+      });
     };
 
-    if (window.turnstile) {
+    if (window.grecaptcha) {
       renderCaptcha();
     } else {
-      const checkTurnstile = setInterval(() => {
-        if (window.turnstile) {
+      const interval = setInterval(() => {
+        if (window.grecaptcha) {
+          clearInterval(interval);
           renderCaptcha();
-          clearInterval(checkTurnstile);
         }
       }, 100);
 
-      return () => clearInterval(checkTurnstile);
+      return () => clearInterval(interval);
     }
 
     return () => {
-      if (widgetId.current) {
-        window.turnstile?.remove(widgetId.current);
-      }
+      // ⚠️ Do NOT reset here (causes loops)
     };
   }, [siteKey, onVerify, onError]);
 
-  return <div ref={captchaRef} />;
+  return <div ref={containerRef} />;
 };
 
 export default Captcha;

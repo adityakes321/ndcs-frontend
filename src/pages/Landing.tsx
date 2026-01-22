@@ -25,11 +25,10 @@ export default function Landing() {
               Government of India | भारत सरकार
             </Badge>
             <h1 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">
-              NDCS
+              National Database of Coastal Shipping
             </h1>
             <p className="mb-8 text-lg opacity-90 sm:text-xl">
-              Access government services, information, and resources in one unified platform.
-              Secure, accessible, and designed for all citizens.
+              A comprehensive database for coastal shipping information and services.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Button asChild size="lg" variant="secondary">
