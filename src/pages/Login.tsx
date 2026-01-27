@@ -133,7 +133,7 @@ export default function Login() {
 
               <Button
                 type="submit"
-                className="group h-12 w-full bg-violet-600 text-white font-medium transition-all duration-300 ease-in-out hover:scale-105 hover:bg-violet-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
+                className="group h-12 w-full bg-[#E64833] text-white font-medium transition-all duration-300 ease-in-out hover:scale-105 hover:bg-[#d43823] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={loading || !captchaToken}
               >
                 {loading ? "Signing in..." : (

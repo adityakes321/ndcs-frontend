@@ -12,6 +12,7 @@ import MajorAndNonMajorPorts from "./pages/MasterManagement/GroupA/Organizations
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
 import Verify2FA from "./pages/Verify2FA";
 import Dashboard from "./pages/Dashboard";
 import UserManagementMain from "./pages/UserManagement/UserManagement.Main";
@@ -46,6 +47,10 @@ function AppRoutes() {
       <Route
         path="/register"
         element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />}
+      />
+      <Route
+        path="/forgot-password"
+        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <ForgotPassword />}
       />
       <Route path="/verify-2fa" element={<Verify2FA />} />
 

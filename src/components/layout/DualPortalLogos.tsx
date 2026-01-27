@@ -6,13 +6,15 @@ interface DualPortalLogosProps {
 
 export function DualPortalLogos({ className }: DualPortalLogosProps) {
   return (
-    <div
-      className={cn(
-        "flex items-center gap-4 max-w-full",
-        className,
-      )}
-      aria-label="Partner institutions"
-    >
+    <div className="flex flex-col items-center gap-3">
+      <p className="text-sm text-gray-600">Developed and Hosted by</p>
+      <div
+        className={cn(
+          "flex items-center gap-4 max-w-full",
+          className,
+        )}
+        aria-label="Partner institutions"
+      >
       <img
         src="/logos/IITM/IITM_logo.png"
         alt="Indian Institute of Technology Madras"
@@ -26,6 +28,7 @@ export function DualPortalLogos({ className }: DualPortalLogosProps) {
         className="h-10 w-auto object-contain"
         loading="lazy"
       />
+      </div>
     </div>
   );
 }
