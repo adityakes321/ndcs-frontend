@@ -72,6 +72,37 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
       ],
     },
     {
+      name: "Voyage & Route",
+      href: "/Voyage-Route",
+      icon: FileText,
+      roles: ["admin", "content_manager", "moderator"],
+    },
+    {
+      name: "Vessel Registry",
+      href: "/Vessel-Registry",
+      icon: FileText,
+      roles: ["admin", "content_manager", "moderator"],
+    },
+    {
+      name: "Crew & Manning",
+      href: "/Crew-Manning",
+      icon: FileText,
+      roles: ["admin", "content_manager", "moderator"],
+    },
+    {
+      name: "Compliance & Inspection Module",
+      href: "/Compliance-Inspection",
+      icon: FileText,
+      roles: ["admin", "content_manager", "moderator"],
+    },
+    {
+      name: "Analytics & Reporting",
+      href: "/Analytics-Reporting",
+      icon: FileText,
+      roles: ["admin", "content_manager", "moderator"],
+    },
+    
+    {
       name: "Role Management",
       href: "/Role-Management",
       icon: FileText,
