@@ -3,12 +3,9 @@ import { Badge } from "@/components/ui/badge.tsx";
 import { useToast } from "@/hooks/use-toast.ts";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table.tsx";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.tsx";
-import { Input } from "@/components/ui/input.tsx";
-import { Button } from "@/components/ui/button.tsx";
 import { Search, Trash2 } from "lucide-react";
 import TableToolbar from "@/components/ui/TableToolBar.tsx";
 
-// --- BREADCRUMB IMPORTS ---
 import {
     Breadcrumb,
     BreadcrumbItem,
@@ -92,7 +89,6 @@ export default function UserManagementMain() {
     return (
         <div className="h-full flex flex-col space-y-6 p-2 md:p-6">
             
-            {/* --- BREADCRUMB SECTION --- */}
             <Breadcrumb className="mb-2">
                 <BreadcrumbList>
                     <BreadcrumbItem>
@@ -161,19 +157,17 @@ export default function UserManagementMain() {
                             <Table className="min-w-[800px]">
                                 <TableHeader className="bg-gray-50 dark:bg-slate-900 sticky top-0 z-10">
                                     <TableRow>
-                                        {/* Added text-center to all TableHead components */}
-                                        {visibleColumns.name && <TableHead className="text-center">Name</TableHead>}
-                                        {visibleColumns.email && <TableHead className="text-center">Email</TableHead>}
-                                        {visibleColumns.role && <TableHead className="text-center">Role</TableHead>}
-                                        {visibleColumns.tenant && <TableHead className="text-center">Tenant</TableHead>}
-                                        {visibleColumns.status && <TableHead className="text-center">Status</TableHead>}
-                                        {visibleColumns.actions && <TableHead className="text-center">Actions</TableHead>}
+                                        {visibleColumns.name && <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">Name</TableHead>}
+                                        {visibleColumns.email && <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">Email</TableHead>}
+                                        {visibleColumns.role && <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">Role</TableHead>}
+                                        {visibleColumns.tenant && <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">Tenant</TableHead>}
+                                        {visibleColumns.status && <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">Status</TableHead>}
+                                        {visibleColumns.actions && <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">Actions</TableHead>}
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {filteredUsers.map((user) => (
                                         <TableRow key={user.id}>
-                                            {/* Added text-center to all TableCell components */}
                                             {visibleColumns.name && <TableCell className="font-medium text-center">{user.name}</TableCell>}
                                             {visibleColumns.email && <TableCell className="text-center">{user.email}</TableCell>}
                                             {visibleColumns.role && (
@@ -193,7 +187,6 @@ export default function UserManagementMain() {
                                             )}
                                             {visibleColumns.actions && (
                                                 <TableCell>
-                                                    {/* Changed justify-end to justify-center */}
                                                     <div className="flex justify-center gap-1">
                                                         <EditUser onClick={() => handleEditClick(user)} />
                                                         <StatusUser status={user.status} onClick={() => handleToggleStatus(user.id, user.status)} />
