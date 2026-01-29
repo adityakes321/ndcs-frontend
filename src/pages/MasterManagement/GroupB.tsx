@@ -25,7 +25,6 @@ const initialOrganizations: Organization[] = [
   { id: 4, name: "Directorate General of Shipping", isActive: true },
   { id: 5, name: "Cochin Shipyard Limited", isActive: false },
   { id: 6, name: "Container Corporation of India (CONCOR)", isActive: true },
-
 ];
 
 export default function NonPortOrganization() {
@@ -49,27 +48,29 @@ export default function NonPortOrganization() {
         </Button>
       </div>
 
-<div className="rounded-md border bg-card text-card-foreground shadow-sm">        <Table>
+      <div className="rounded-md border bg-card text-card-foreground shadow-sm">
+        <Table>
           <TableHeader>
             <TableRow className="bg-muted/50">
-              <TableHead className="w-[100px]">S.No</TableHead>
-              <TableHead>Organization Name</TableHead>
-              <TableHead className="text-right">Status</TableHead>
+              <TableHead className="w-[100px] text-center">S.No</TableHead>
+              <TableHead className="text-center">Organization Name</TableHead>
+              <TableHead className="text-center">Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {organizations.map((org, index) => (
               <TableRow key={org.id}>
-                <TableCell className="font-medium">{index + 1}</TableCell>
+                <TableCell className="font-medium text-center">{index + 1}</TableCell>
                 
-                <TableCell>{org.name}</TableCell>
+                <TableCell className="text-center">{org.name}</TableCell>
                 
-                <TableCell className="text-right">
-                  <div className="flex items-center justify-end gap-2">
+                <TableCell>
+                  <div className="flex items-center justify-center gap-2">
                     <span 
                       className={cn(
-                        "text-xs font-medium w-12 text-right",
-org.isActive ? "text-green-600 dark:text-green-400" : "text-muted-foreground"                      )}
+                        "text-xs font-medium w-16 text-right", 
+                        org.isActive ? "text-green-600 dark:text-green-400" : "text-muted-foreground"
+                      )}
                     >
                       {org.isActive ? "Enabled" : "Disabled"}
                     </span>

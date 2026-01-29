@@ -161,29 +161,31 @@ export default function UserManagementMain() {
                             <Table className="min-w-[800px]">
                                 <TableHeader className="bg-gray-50 dark:bg-slate-900 sticky top-0 z-10">
                                     <TableRow>
-                                        {visibleColumns.name && <TableHead>Name</TableHead>}
-                                        {visibleColumns.email && <TableHead>Email</TableHead>}
-                                        {visibleColumns.role && <TableHead>Role</TableHead>}
-                                        {visibleColumns.tenant && <TableHead>Tenant</TableHead>}
-                                        {visibleColumns.status && <TableHead>Status</TableHead>}
-                                        {visibleColumns.actions && <TableHead className="text-right">Actions</TableHead>}
+                                        {/* Added text-center to all TableHead components */}
+                                        {visibleColumns.name && <TableHead className="text-center">Name</TableHead>}
+                                        {visibleColumns.email && <TableHead className="text-center">Email</TableHead>}
+                                        {visibleColumns.role && <TableHead className="text-center">Role</TableHead>}
+                                        {visibleColumns.tenant && <TableHead className="text-center">Tenant</TableHead>}
+                                        {visibleColumns.status && <TableHead className="text-center">Status</TableHead>}
+                                        {visibleColumns.actions && <TableHead className="text-center">Actions</TableHead>}
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {filteredUsers.map((user) => (
                                         <TableRow key={user.id}>
-                                            {visibleColumns.name && <TableCell className="font-medium">{user.name}</TableCell>}
-                                            {visibleColumns.email && <TableCell>{user.email}</TableCell>}
+                                            {/* Added text-center to all TableCell components */}
+                                            {visibleColumns.name && <TableCell className="font-medium text-center">{user.name}</TableCell>}
+                                            {visibleColumns.email && <TableCell className="text-center">{user.email}</TableCell>}
                                             {visibleColumns.role && (
-                                                <TableCell>
+                                                <TableCell className="text-center">
                                                     <Badge variant="outline" className="capitalize">
                                                         {user.role.replace("_", " ")}
                                                     </Badge>
                                                 </TableCell>
                                             )}
-                                            {visibleColumns.tenant && <TableCell>{user.tenant}</TableCell>}
+                                            {visibleColumns.tenant && <TableCell className="text-center">{user.tenant}</TableCell>}
                                             {visibleColumns.status && (
-                                                <TableCell>
+                                                <TableCell className="text-center">
                                                     <Badge className={`text-sm px-3 py-1 rounded-full ${user.status === "active" ? "bg-[#90AEAD] text-white" : "bg-gray-100 text-gray-700"}`}>
                                                         {user.status}
                                                     </Badge>
@@ -191,7 +193,8 @@ export default function UserManagementMain() {
                                             )}
                                             {visibleColumns.actions && (
                                                 <TableCell>
-                                                    <div className="flex justify-end gap-1">
+                                                    {/* Changed justify-end to justify-center */}
+                                                    <div className="flex justify-center gap-1">
                                                         <EditUser onClick={() => handleEditClick(user)} />
                                                         <StatusUser status={user.status} onClick={() => handleToggleStatus(user.id, user.status)} />
                                                         <button 

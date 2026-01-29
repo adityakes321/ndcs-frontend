@@ -39,7 +39,7 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
       name: "User Management",
       href: "/users-Management",
       icon: Users,
-      roles: ["admin", "moderator"],
+      roles: ["admin", "moderator",],
     },
     {
       name: "Master Management",
@@ -47,7 +47,7 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
       roles: ["admin"],
       children: [
         {
-          name: "Group A",
+          name: "General Master Data",
           children: [
             {
               name: "Organizations",
@@ -62,7 +62,7 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
     {
       name: "License Management",
       icon: Database,
-      roles: ["admin"],
+      roles: ["end_user"],
       children: [
         { name: "Vessel Operating License", href: "/License-Management/GroupA" },
         { name: "Coastal Trade License", href: "/License-Management/GroupB" },
@@ -75,38 +75,38 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
       name: "Voyage & Route",
       href: "/Voyage-Route",
       icon: FileText,
-      roles: ["admin", "content_manager", "moderator"],
+      roles: ["end_user"],
     },
     {
       name: "Vessel Registry",
       href: "/Vessel-Registry",
       icon: FileText,
-      roles: ["admin", "content_manager", "moderator"],
+      roles: ["end_user"],
     },
     {
       name: "Crew & Manning",
       href: "/Crew-Manning",
       icon: FileText,
-      roles: ["admin", "content_manager", "moderator"],
+      roles: ["end_user"],
     },
     {
       name: "Compliance & Inspection Module",
       href: "/Compliance-Inspection",
       icon: FileText,
-      roles: ["admin", "content_manager", "moderator"],
+      roles: ["end_user"],
     },
     {
       name: "Analytics & Reporting",
       href: "/Analytics-Reporting",
       icon: FileText,
-      roles: ["admin", "content_manager", "moderator"],
+      roles: ["end_user"],
     },
     
     {
       name: "Role Management",
       href: "/Role-Management",
       icon: FileText,
-      roles: ["admin", "content_manager", "moderator"],
+      roles: ["end_user"],
     },
     {
       name: "Settings",

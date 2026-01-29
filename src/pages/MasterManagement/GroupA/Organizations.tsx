@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import {
-  Table,
+ Table,
   TableBody,
   TableCell,
   TableHead,
@@ -28,7 +28,6 @@ import TableToolbar from "@/components/ui/TableToolBar";
 import { axiosInstance } from "@/lib/axios";
 import { useToast } from "@/components/ui/use-toast";
 
-
 import { DeleteOrganizationButton } from "./DeleteOrganizations";
 
 interface Organization {
@@ -41,12 +40,9 @@ interface Organization {
 function Organizations() {
   const [orgs, setOrgs] = useState<Organization[]>([]);
   const [loading, setLoading] = useState(true);
-
   const [updatingId, setUpdatingId] = useState<string | null>(null);
-
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
-
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleColumns, setVisibleColumns] = useState({
     serialNo: true,
@@ -172,10 +168,10 @@ function Organizations() {
             <Table className="min-w-[800px]">
               <TableHeader className="bg-gray-50 dark:bg-slate-900 sticky top-0 z-10">
                 <TableRow>
-                  {visibleColumns.serialNo && <TableHead>S.No</TableHead>}
-                  {visibleColumns.name && <TableHead>Organization Name</TableHead>}
-                  {visibleColumns.status && <TableHead>Status</TableHead>}
-                  {visibleColumns.actions && <TableHead className="text-right">Actions</TableHead>}
+                  {visibleColumns.serialNo && <TableHead className="text-center">S.No</TableHead>}
+                  {visibleColumns.name && <TableHead className="text-center">Organization Name</TableHead>}
+                  {visibleColumns.status && <TableHead className="text-center">Status</TableHead>}
+                  {visibleColumns.actions && <TableHead className="text-center">Actions</TableHead>}
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -197,13 +193,15 @@ function Organizations() {
                   paginatedOrgs.map((org, index) => (
                     <TableRow key={org._id}>
                       {visibleColumns.serialNo && (
-                        <TableCell>{startIndex + index + 1}</TableCell>
+                        <TableCell className="text-center">{startIndex + index + 1}</TableCell>
                       )}
-                      {visibleColumns.name && <TableCell>{org.organisation_name}</TableCell>}
+                      {visibleColumns.name && (
+                        <TableCell className="text-center">{org.organisation_name}</TableCell>
+                      )}
 
                       {visibleColumns.status && (
                         <TableCell>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center justify-center gap-2">
                             {updatingId === org._id ? (
                               <Loader2 className="h-4 w-4 animate-spin text-gray-500" />
                             ) : (
@@ -224,8 +222,8 @@ function Organizations() {
                       )}
 
                       {visibleColumns.actions && (
-                        <TableCell className="text-right">
-                          <div className="flex items-center justify-end gap-1">
+                        <TableCell>
+                          <div className="flex items-center justify-center gap-1">
                             <Button
                               variant="ghost"
                               size="icon"
@@ -239,7 +237,6 @@ function Organizations() {
                               orgName={org.organisation_name}
                               onDeleteSuccess={handleDeleteSuccess}
                             />
-
                           </div>
                         </TableCell>
                       )}
