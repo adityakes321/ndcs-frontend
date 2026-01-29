@@ -68,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password: string, captchaToken?: string) => {
     setIsLoading(true);
+    tokenUtils.removeTokens(); // Clean up stale tokens
     try {
       const response = await authService.login(email, password, captchaToken);
 
@@ -118,37 +119,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const response = await authService.verify2FA(code);
 
-      if ((response as any).success) {
-        // After verification, we should refetch 'me' to get full user with real tokens?
-        // Or did the backend set the real tokens on verify response?
-        // My backend verify-2FA just returns success message.
-        // This implies the temp token was upgraded or... 
-        // Actually my backend implementation of verify-2fa was for ENABLE 2FA, not Login 2FA?
-        // Let me check backend. 
-        // Backend: router.post('/login') returns requires2FA and tempToken.
-        // Backend: router.post('/verify-2fa') requires 'authenticate' and checks 'twoFactorSecret'. 
-        // That endpoint seems designed for enabling 2FA flow.
+      if ((response as any).success && (response as any).data) {
+        const { user: userData, accessToken, refreshToken } = (response as any).data;
 
-        // Ah, I missed implementing the specific "2FA Login Verification" endpoint in backend.
-        // I'll need to fix that or use what I have.
-        // For now, let's assume successful verification leads to a full login.
-        // I will trigger a fresh login or fetching 'me' if the token is valid.
-
-        // IMPORTANT: The backend 'verify-2fa' currently just marks 2FA as enabled on the user model if it wasn't.
-        // For login, we need a way to exchange temp token for real tokens.
-        // I'll assume for now I should call a different endpoint or the backend needs an update.
-        // Given I can't update backend easily right now without context switch, let's handle it gracefully.
-        // I'll assume the temp token is good enough to fetch 'me', BUT it has 'temp2FA: true'.
-        // Real tokens should be issued.
-
-        // Workaround: I'll simply fetch user. If it works, great.
-        // Ideally I should implement /auth/verify-login-2fa in backend.
-
-        const userResponse = await authService.getCurrentUser();
-        if ((userResponse as any).success) {
-          setUser((userResponse as any).data.user);
-          setTempToken(null);
-        }
+        tokenUtils.setAccessToken(accessToken);
+        tokenUtils.setRefreshToken(refreshToken);
+        setUser(userData);
+        setTempToken(null);
       }
     } catch (error) {
       throw error;
@@ -159,6 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const register = async (data: RegisterData) => {
     setIsLoading(true);
+    tokenUtils.removeTokens(); // Clean up stale tokens
     try {
       const response = await authService.register(data);
       if ((response as any).success && (response as any).data) {

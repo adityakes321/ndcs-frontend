@@ -30,7 +30,15 @@ import GroupB from "./pages/License Management/GroupB";
 const queryClient = new QueryClient();
 
 function AppRoutes() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      </div>
+    );
+  }
 
   return (
     <Routes>
@@ -91,7 +99,7 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/Master-Management/Non-Port-Organization" 
+        path="/Master-Management/Non-Port-Organization"
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -110,22 +118,22 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/License-Management/GroupA"
         element={
           <ProtectedRoute>
             <AppLayout>
-              <GroupA/>
+              <GroupA />
             </AppLayout>
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/License-Management/GroupB"
         element={
           <ProtectedRoute>
             <AppLayout>
-              <GroupB/>
+              <GroupB />
             </AppLayout>
           </ProtectedRoute>
         }
