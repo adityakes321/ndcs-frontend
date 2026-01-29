@@ -28,6 +28,14 @@ import IndianStates from "./pages/MasterManagement/GroupC";
 import { Group } from "lucide-react";
 import GroupA from "./pages/License Management/GroupA";
 import GroupB from "./pages/License Management/GroupB";
+import VesselRegistry from "./pages/VesselRegistry/VesselRegistry";
+import CrewManning from "./pages/CrewManning/CrewManning";
+import ComplianceInspection from "./pages/ComplianceInspection/ComplianceInspection";
+import AnalyticsReporting from "./pages/AnalyticsReporting/AnalyticsReporting";
+import VoyageRoute from "./pages/VoyageRoute/VoyageRoute";
+import GroupC from "./pages/License Management/GroupC";
+import GroupD from "./pages/License Management/GroupD";
+import GroupE from "./pages/License Management/GroupE";
 const queryClient = new QueryClient();
 
 function AppRoutes() {
@@ -149,6 +157,86 @@ function AppRoutes() {
           <ProtectedRoute>
             <AppLayout>
               <Content />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/Vessel-Registry"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <VesselRegistry />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+       <Route
+        path="/Crew-Manning"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <CrewManning />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+       <Route
+        path="/Compliance-Inspection"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <ComplianceInspection />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+       <Route
+        path="/Analytics-Reporting"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <AnalyticsReporting />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/Voyage-Route"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <VoyageRoute />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/License-Management/GroupC"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <GroupC />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/License-Management/GroupD"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <GroupD />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/License-Management/GroupE"
+        element={
+          <ProtectedRoute>
+            <AppLayout>
+              <GroupE />
             </AppLayout>
           </ProtectedRoute>
         }

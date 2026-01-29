@@ -85,12 +85,7 @@ export default function UserForm({ initialData, onSave, onCancel }: UserFormProp
                             {initialData ? " Update the details of the user here. Click Update User when you're done." :"Enter the details of the new user here. Click Create User when you're done."}
                         </p>
                     </div>
-                    <div
-                        className="self-end md:self-auto bg-white/10 p-2 rounded-full cursor-pointer hover:bg-white/20 transition-all"
-                        onClick={onCancel}
-                    >
-                        <X className="h-5 w-5" />
-                    </div>
+                   
                 </div>
 
 <div className="p-4 md:p-8 bg-white dark:bg-slate-950 flex-1 overflow-y-auto">
@@ -130,7 +125,7 @@ export default function UserForm({ initialData, onSave, onCancel }: UserFormProp
                     <div className="flex gap-4 w-full md:w-auto">
                    
                         <Button
-                            className="flex-1 md:flex-none bg-[#008d8d] hover:bg-[#244855] text-white min-w-[140px] h-11 shadow-sm"
+                            className="flex-1 md:flex-none bg-[#E64833] hover:bg-[#244855] text-white min-w-[140px] h-11 shadow-sm"
                             onClick={handleSubmit}
                         >
                             <CheckCircle className="w-4 h-4 mr-2" />

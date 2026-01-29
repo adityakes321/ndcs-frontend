@@ -3,7 +3,7 @@ import { LayoutDashboard, Hammer } from 'lucide-react';
 
 function ProcessingPage ({ name }: { name: string }) {
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-gray-50 dark:bg-[#09090b] p-4 text-center">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-white dark:bg-[#09090b] p-4 text-center">
       
 
       <div className="relative mb-12">
