@@ -163,7 +163,7 @@ export default function Login() {
         {/* Footer */}
         <div className="px-8 pb-8">
           <div className="max-w-sm mx-auto w-full text-center text-xs text-gray-500">
-            <p>© 2025 National Database of Coastal Shipping.</p>
+            <p>© 2026 National Database of Coastal Shipping.</p>
             <p>Internal Use Only • Encrypted Access</p>
           </div>
         </div>
