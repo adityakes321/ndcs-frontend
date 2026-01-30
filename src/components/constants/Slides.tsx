@@ -26,7 +26,7 @@ const Slides = () => {
   }, []);
 
   return (
-    <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+    <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden lg:h-screen">
       {slidesData.map((slide, index) => (
         <div
           key={index}
@@ -35,15 +35,16 @@ const Slides = () => {
           }`}
           style={{ backgroundImage: `url("${slide.image}")` }}
         >
-          <div className="absolute inset-0 bg-black/40" />
-          <div className="relative z-10 flex flex-col justify-center px-12 text-white h-full">
+          <div className="absolute inset-0 bg-black/10" />
+          <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-b from-transparent to-black/90 pointer-events-none" />
+          <div className="relative z-10 flex flex-col justify-center lg:justify-end px-12 text-white h-full lg:pb-24">
             <div className="mb-8">
-              <p className="text-sm font-medium tracking-wider uppercase opacity-90">{slide.tag}</p>
+              <p className="text-sm font-medium tracking-wider uppercase opacity-95">{slide.tag}</p>
             </div>
-            <h1 className="text-5xl font-bold leading-tight mb-6 whitespace-pre-line">
+            <h1 className="text-5xl font-bold leading-tight mb-6 whitespace-pre-line drop-shadow-lg">
               {slide.title}
             </h1>
-            <p className="text-lg opacity-90 max-w-md">
+            <p className="text-lg opacity-95 max-w-md drop-shadow-sm">
               {slide.description}
             </p>
           </div>

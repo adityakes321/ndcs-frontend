@@ -48,14 +48,14 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-screen overflow-hidden">
       {/* Left Hero Section */}
       <Slides />
 
       {/* Right Form Section */}
-      <div className="flex flex-1 flex-col lg:w-1/2">
+      <div className="flex flex-1 flex-col lg:w-1/2 h-full">
         {/* Header */}
-        <div className="flex items-center justify-between p-8 pb-0">
+        <div className="flex items-center justify-between p-6 pb-0">
           <h2 className="text-2xl font-bold">NDCS</h2>
           <div className="flex rounded-lg border border-gray-200 p-1">
             <Link
@@ -74,7 +74,7 @@ export default function ForgotPassword() {
         </div>
 
         {/* Form */}
-        <div className="flex-1 flex flex-col justify-center px-8 py-12">
+        <div className="flex-1 flex flex-col justify-center px-6 py-6 md:py-10 min-h-0 overflow-y-auto">
           <div className="max-w-sm mx-auto w-full">
             <h1 className="mb-2 text-3xl font-bold">Forgot your password?</h1>
             <p className="mb-6 text-gray-600">
@@ -129,7 +129,7 @@ export default function ForgotPassword() {
         </div>
 
         {/* Footer */}
-        <div className="px-8 pb-8">
+        <div className="px-6 pb-6">
           <div className="max-w-sm mx-auto w-full text-center text-xs text-gray-500">
             <p>© 2026 National Database of Coastal Shipping.</p>
             <p>Internal Use Only • Encrypted Access</p>
