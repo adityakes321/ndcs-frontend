@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, NavLink } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,32 +63,44 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-screen overflow-hidden">
       {/* Left Hero Section */}
       <Slides />
 
       {/* Right Form Section */}
-      <div className="flex flex-1 flex-col lg:w-1/2">
+      <div className="flex flex-1 flex-col lg:w-1/2 h-full">
         {/* Header */}
-        <div className="flex items-center justify-between p-8 pb-0">
+        <div className="flex items-center justify-between p-6 pb-0">
           <h2 className="text-2xl font-bold">NDCS</h2>
-          <div className="flex rounded-lg border border-gray-200 p-1">
-            <button className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium shadow-sm">
+          <div className="flex rounded-lg bg-[#E64833] p-1">
+            <NavLink
+              to="/login"
+              end
+              className={({ isActive }: { isActive: boolean }) =>
+                isActive
+                  ? "rounded-md px-4 py-2 text-sm font-medium bg-white text-[#E64833]"
+                  : "rounded-md px-4 py-2 text-sm font-medium text-white/90 hover:text-white"
+              }
+            >
               Sign In
-            </button>
-            <Link
+            </NavLink>
+            <NavLink
               to="/register"
-              className="rounded-md border border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700"
+              className={({ isActive }: { isActive: boolean }) =>
+                isActive
+                  ? "rounded-md px-4 py-2 text-sm font-medium bg-white text-[#E64833]"
+                  : "rounded-md px-4 py-2 text-sm font-medium text-white/90 hover:text-white"
+              }
             >
               Register
-            </Link>
+            </NavLink>  
           </div>
         </div>
 
         {/* Form */}
-        <div className="flex-1 flex flex-col justify-center px-8 py-12">
-          <div className="max-w-sm mx-auto w-full">
-            <h1 className="mb-2 text-3xl font-bold">Welcome back</h1>
+        <div className="flex-1 flex flex-col justify-center px-6 py-4 md:py-8 min-h-0">
+          <div className="max-w-md mx-auto w-full">
+            <h1 className="mb-1 text-3xl font-bold md:text-4xl">Welcome back</h1>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
@@ -161,7 +173,7 @@ export default function Login() {
         </div>
 
         {/* Footer */}
-        <div className="px-8 pb-8">
+        <div className="px-6 pb-6">
           <div className="max-w-sm mx-auto w-full text-center text-xs text-gray-500">
             <p>© 2026 National Database of Coastal Shipping.</p>
             <p>Internal Use Only • Encrypted Access</p>
