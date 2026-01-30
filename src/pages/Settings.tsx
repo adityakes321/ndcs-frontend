@@ -15,24 +15,30 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Shield, Bell, Globe, Palette, User } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function Settings() {
   const { user } = useAuth();
   const { theme, setTheme, fontSize, setFontSize, reducedMotion, toggleReducedMotion } = useTheme();
   const { toast } = useToast();
+  const { t, i18n } = useTranslation();
 
   const handleSave = () => {
     toast({
-      title: "Settings Saved",
-      description: "Your preferences have been updated successfully",
+      title: t('settings.saved_title', 'Settings Saved'),
+      description: t('settings.saved_desc', 'Your preferences have been updated successfully'),
     });
+  };
+
+  const handleLanguageChange = (value: string) => {
+    i18n.changeLanguage(value);
   };
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">Settings</h1>
-        <p className="text-muted-foreground">Manage your account and preferences</p>
+        <h1 className="text-3xl font-bold">{t('settings.title', 'Settings')}</h1>
+        <p className="text-muted-foreground">{t('settings.subtitle', 'Manage your account and preferences')}</p>
       </div>
 
       {/* Profile Settings */}
@@ -40,7 +46,7 @@ export default function Settings() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <User className="h-5 w-5" />
-            <CardTitle>Profile Information</CardTitle>
+            <CardTitle>{t('common.profile', 'Profile Information')}</CardTitle>
           </div>
           <CardDescription>Update your personal information</CardDescription>
         </CardHeader>
@@ -68,35 +74,35 @@ export default function Settings() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Palette className="h-5 w-5" />
-            <CardTitle>Appearance</CardTitle>
+            <CardTitle>{t('settings.appearance', 'Appearance')}</CardTitle>
           </div>
           <CardDescription>Customize the look and feel</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="theme">Theme</Label>
+            <Label htmlFor="theme">{t('common.theme', 'Theme')}</Label>
             <Select value={theme} onValueChange={(value: any) => setTheme(value)}>
               <SelectTrigger id="theme">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="light">Light</SelectItem>
-                <SelectItem value="dark">Dark</SelectItem>
-                <SelectItem value="high-contrast">High Contrast</SelectItem>
+                <SelectItem value="light">{t('common.light', 'Light')}</SelectItem>
+                <SelectItem value="dark">{t('common.dark', 'Dark')}</SelectItem>
+                <SelectItem value="high-contrast">{t('common.high_contrast', 'High Contrast')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="fontSize">Font Size</Label>
+            <Label htmlFor="fontSize">{t('common.font_size', 'Font Size')}</Label>
             <Select value={fontSize} onValueChange={(value: any) => setFontSize(value)}>
               <SelectTrigger id="fontSize">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="small">Small (14px)</SelectItem>
-                <SelectItem value="medium">Medium (16px)</SelectItem>
-                <SelectItem value="large">Large (18px)</SelectItem>
+                <SelectItem value="small">{t('common.small', 'Small')} (14px)</SelectItem>
+                <SelectItem value="medium">{t('common.medium', 'Medium')} (16px)</SelectItem>
+                <SelectItem value="large">{t('common.large', 'Large')} (18px)</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -122,7 +128,7 @@ export default function Settings() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Bell className="h-5 w-5" />
-            <CardTitle>Notifications</CardTitle>
+            <CardTitle>{t('settings.notifications', 'Notifications')}</CardTitle>
           </div>
           <CardDescription>Manage notification preferences</CardDescription>
         </CardHeader>
@@ -180,7 +186,7 @@ export default function Settings() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Shield className="h-5 w-5" />
-            <CardTitle>Security</CardTitle>
+            <CardTitle>{t('settings.security', 'Security')}</CardTitle>
           </div>
           <CardDescription>Manage security and authentication</CardDescription>
         </CardHeader>
@@ -222,23 +228,20 @@ export default function Settings() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Globe className="h-5 w-5" />
-            <CardTitle>Language & Region</CardTitle>
+            <CardTitle>{t('settings.language_region', 'Language & Region')}</CardTitle>
           </div>
           <CardDescription>Set your preferred language</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="language">Display Language</Label>
-            <Select defaultValue="en">
+            <Label htmlFor="language">{t('settings.display_language', 'Display Language')}</Label>
+            <Select value={i18n.language} onValueChange={handleLanguageChange}>
               <SelectTrigger id="language">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="en">English</SelectItem>
                 <SelectItem value="hi">हिन्दी (Hindi)</SelectItem>
-                <SelectItem value="bn">বাংলা (Bengali)</SelectItem>
-                <SelectItem value="te">తెలుగు (Telugu)</SelectItem>
-                <SelectItem value="mr">मराठी (Marathi)</SelectItem>
               </SelectContent>
             </Select>
           </div>

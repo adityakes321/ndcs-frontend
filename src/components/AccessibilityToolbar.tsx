@@ -1,4 +1,4 @@
-import { Sun, Moon, Contrast, Type, Pause } from "lucide-react";
+import { Sun, Moon, Contrast, Type, Pause, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -9,23 +9,29 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useTranslation } from "react-i18next";
 
 export function AccessibilityToolbar() {
   const { theme, setTheme, fontSize, setFontSize, reducedMotion, toggleReducedMotion } = useTheme();
+  const { t, i18n } = useTranslation();
+
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+  };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Accessibility options">
+        <Button variant="ghost" size="icon" aria-label={t('common.accessibility_options', 'Accessibility options')}>
           <Contrast className="h-5 w-5" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel>Accessibility Options</DropdownMenuLabel>
+        <DropdownMenuLabel>{t('common.accessibility_options', 'Accessibility Options')}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        
+
         <div className="p-2">
-          <p className="mb-2 text-xs font-medium text-muted-foreground">Theme</p>
+          <p className="mb-2 text-xs font-medium text-muted-foreground">{t('common.theme', 'Theme')}</p>
           <div className="grid grid-cols-3 gap-2">
             <Button
               variant={theme === "light" ? "default" : "outline"}
@@ -34,7 +40,7 @@ export function AccessibilityToolbar() {
               className="gap-2"
             >
               <Sun className="h-4 w-4" />
-              Light
+              {t('common.light', 'Light')}
             </Button>
             <Button
               variant={theme === "dark" ? "default" : "outline"}
@@ -43,7 +49,7 @@ export function AccessibilityToolbar() {
               className="gap-2"
             >
               <Moon className="h-4 w-4" />
-              Dark
+              {t('common.dark', 'Dark')}
             </Button>
             <Button
               variant={theme === "high-contrast" ? "default" : "outline"}
@@ -52,7 +58,7 @@ export function AccessibilityToolbar() {
               className="gap-2"
             >
               <Contrast className="h-4 w-4" />
-              High
+              {t('common.high_contrast', 'High')}
             </Button>
           </div>
         </div>
@@ -60,7 +66,7 @@ export function AccessibilityToolbar() {
         <DropdownMenuSeparator />
 
         <div className="p-2">
-          <p className="mb-2 text-xs font-medium text-muted-foreground">Font Size</p>
+          <p className="mb-2 text-xs font-medium text-muted-foreground">{t('common.font_size', 'Font Size')}</p>
           <div className="grid grid-cols-3 gap-2">
             <Button
               variant={fontSize === "small" ? "default" : "outline"}
@@ -88,9 +94,35 @@ export function AccessibilityToolbar() {
 
         <DropdownMenuSeparator />
 
+        <div className="p-2">
+          <p className="mb-2 text-xs font-medium text-muted-foreground">{t('common.language', 'Language')}</p>
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              variant={i18n.language === "en" ? "default" : "outline"}
+              size="sm"
+              onClick={() => changeLanguage("en")}
+              className="gap-2"
+            >
+              <Globe className="h-4 w-4" />
+              English
+            </Button>
+            <Button
+              variant={i18n.language === "hi" ? "default" : "outline"}
+              size="sm"
+              onClick={() => changeLanguage("hi")}
+              className="gap-2"
+            >
+              <Globe className="h-4 w-4" />
+              हिन्दी
+            </Button>
+          </div>
+        </div>
+
+        <DropdownMenuSeparator />
+
         <DropdownMenuItem onClick={toggleReducedMotion}>
           <Pause className="mr-2 h-4 w-4" />
-          {reducedMotion ? "Enable" : "Disable"} Animations
+          {reducedMotion ? t('common.enable_animations', 'Enable') : t('common.disable_animations', 'Disable')} {t('common.animations', 'Animations')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
