@@ -33,6 +33,7 @@ const Captcha = ({ siteKey, onVerify, onError, className }: CaptchaProps) => {
 
       widgetIdRef.current = window.grecaptcha.render(containerRef.current, {
         sitekey: siteKey,
+        size: 'normal',
         callback: (token: string) => {
           onVerify(token);
         },
@@ -63,7 +64,7 @@ const Captcha = ({ siteKey, onVerify, onError, className }: CaptchaProps) => {
     };
   }, [siteKey, onVerify, onError]);
 
-  return <div ref={containerRef} className={cn("flex justify-start", className)} />;
+  return <div ref={containerRef} className={cn("flex justify-center", className)} />;
 };
 
 export default Captcha;

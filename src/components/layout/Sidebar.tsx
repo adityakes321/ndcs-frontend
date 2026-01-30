@@ -15,6 +15,7 @@ import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/contexts/AuthContext";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { useTranslation } from "react-i18next";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -23,6 +24,7 @@ interface SidebarProps {
 
 export function Sidebar({ isOpen, className }: SidebarProps) {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const [expandedMenus, setExpandedMenus] = useState<string[]>([]);
 
   const toggleMenu = (name: string) => {
@@ -34,91 +36,102 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
   };
 
   const navigation = [
-    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, roles: ["*"] },
+    { name: t('sidebar.dashboard', 'Dashboard'), href: "/dashboard", icon: LayoutDashboard, roles: ["*"], id: "dashboard" },
     {
-      name: "User Management",
+      name: t('sidebar.user_management', 'User Management'),
       href: "/users-Management",
       icon: Users,
       roles: ["admin", "moderator",],
+      id: "user_management"
     },
     {
-      name: "Master Management",
+      name: t('sidebar.master_management', 'Master Management'),
       icon: Database,
       roles: ["admin"],
+      id: "master_management",
       children: [
         {
-          name: "General Master Data",
+          name: t('sidebar.general_master_data', 'General Master Data'),
+          id: "general_master_data",
           children: [
             {
-              name: "Organizations",
+              name: t('sidebar.organizations', 'Organizations'),
               href: "/Master-Management/Organizations",
+              id: "organizations"
             },
           ],
         },
-        { name: "Group B", href: "/Master-Management/Non-Port-Organization" },
-        { name: "Group C", href: "/Master-Management/Indian-States" },
+        { name: t('sidebar.group_b', 'Group B'), href: "/Master-Management/Non-Port-Organization", id: "group_b" },
+        { name: t('sidebar.group_c', 'Group C'), href: "/Master-Management/Indian-States", id: "group_c" },
       ],
     },
     {
-      name: "License Management",
+      name: t('sidebar.license_management', 'License Management'),
       icon: Database,
       roles: ["end_user"],
+      id: "license_management",
       children: [
-        { name: "Vessel Operating License", href: "/License-Management/GroupA" },
-        { name: "Coastal Trade License", href: "/License-Management/GroupB" },
-        { name: "Passenger Vessel License", href: "/License-Management/GroupC" },
-        { name: "Route License", href: "/License-Management/GroupD" },
-        { name: "Special Cargo License", href: "/License-Management/GroupE" },
+        { name: t('sidebar.vessel_operating_license', 'Vessel Operating License'), href: "/License-Management/GroupA", id: "vessel_operating_license" },
+        { name: t('sidebar.coastal_trade_license', 'Coastal Trade License'), href: "/License-Management/GroupB", id: "coastal_trade_license" },
+        { name: t('sidebar.passenger_vessel_license', 'Passenger Vessel License'), href: "/License-Management/GroupC", id: "passenger_vessel_license" },
+        { name: t('sidebar.route_license', 'Route License'), href: "/License-Management/GroupD", id: "route_license" },
+        { name: t('sidebar.special_cargo_license', 'Special Cargo License'), href: "/License-Management/GroupE", id: "special_cargo_license" },
       ],
     },
     {
-      name: "Voyage & Route",
+      name: t('sidebar.voyage_route', 'Voyage & Route'),
       href: "/Voyage-Route",
       icon: FileText,
       roles: ["end_user"],
+      id: "voyage_route"
     },
     {
-      name: "Vessel Registry",
+      name: t('sidebar.vessel_registry', 'Vessel Registry'),
       href: "/Vessel-Registry",
       icon: FileText,
       roles: ["end_user"],
+      id: "vessel_registry"
     },
     {
-      name: "Crew & Manning",
+      name: t('sidebar.crew_manning', 'Crew & Manning'),
       href: "/Crew-Manning",
       icon: FileText,
       roles: ["end_user"],
+      id: "crew_manning"
     },
     {
-      name: "Compliance & Inspection Module",
+      name: t('sidebar.compliance_inspection', 'Compliance & Inspection Module'),
       href: "/Compliance-Inspection",
       icon: FileText,
       roles: ["end_user"],
+      id: "compliance_inspection"
     },
     {
-      name: "Analytics & Reporting",
+      name: t('sidebar.analytics_reporting', 'Analytics & Reporting'),
       href: "/Analytics-Reporting",
       icon: FileText,
       roles: ["end_user"],
+      id: "analytics_reporting"
     },
-    
+
     {
-      name: "Role Management",
+      name: t('sidebar.role_management', 'Role Management'),
       href: "/Role-Management",
       icon: FileText,
       roles: ["admin"],
     },
     {
-      name: "Settings",
+      name: t('common.settings', 'Settings'),
       href: "/settings",
       icon: Settings,
       roles: ["*"],
+      id: "settings"
     },
   ];
 
   const helpLinks = [
-    { name: "Help & FAQ", href: "/help", icon: HelpCircle },
-    { name: "Accessibility", href: "/accessibility", icon: Shield },
+    { name: t('sidebar.help_faq', 'Help & FAQ'), href: "/help", icon: HelpCircle, id: "help" },
+    { name: t('sidebar.accessibility', 'Accessibility'), href: "/accessibility", icon: Shield, id: "accessibility" },
   ];
 
   const canAccess = (roles: string[]) => {
@@ -134,24 +147,24 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
         className
       )}
       role="navigation"
-      aria-label="Main navigation"
+      aria-label={t('sidebar.main_navigation', 'Main navigation')}
     >
       <ScrollArea className="h-full py-6">
         <nav className="space-y-6 px-3">
           <div>
             <h2 className="mb-2 px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Main Menu
+              {t('sidebar.main_menu', 'Main Menu')}
             </h2>
             <ul className="space-y-1" role="list">
               {navigation
                 .filter((item) => canAccess(item.roles))
                 .map((item) => {
                   if (item.children) {
-                    const isExpanded = expandedMenus.includes(item.name);
+                    const isExpanded = expandedMenus.includes(item.id);
                     return (
-                      <li key={item.name}>
+                      <li key={item.id}>
                         <button
-                          onClick={() => toggleMenu(item.name)}
+                          onClick={() => toggleMenu(item.id)}
                           className={cn(
                             "flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[#244855] hover:text-white",
                             isExpanded ? "text-sidebar-foreground" : "text-sidebar-foreground"
@@ -171,15 +184,15 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
                         {isExpanded && (
                           <ul className="mt-1 space-y-1">
                             {item.children.map((child) => {
-                              
+
                               if (child.children) {
-                                const isChildExpanded = expandedMenus.includes(child.name);
+                                const isChildExpanded = expandedMenus.includes(child.id);
                                 return (
-                                  <li key={child.name}>
+                                  <li key={child.id}>
                                     <button
                                       onClick={(e) => {
-                                        e.stopPropagation(); 
-                                        toggleMenu(child.name);
+                                        e.stopPropagation();
+                                        toggleMenu(child.id);
                                       }}
                                       className="flex w-full items-center justify-between gap-3 rounded-md pl-12 pr-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-[#244855] hover:text-white"
                                     >
@@ -194,7 +207,7 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
                                     {isChildExpanded && (
                                       <ul className="mt-1 space-y-1">
                                         {child.children.map((grandChild) => (
-                                          <li key={grandChild.name}>
+                                          <li key={grandChild.id}>
                                             <NavLink
                                               to={grandChild.href}
                                               className="flex items-center gap-3 rounded-md pl-16 pr-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-[#244855] hover:text-white"
@@ -211,7 +224,7 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
                               }
 
                               return (
-                                <li key={child.name}>
+                                <li key={child.id}>
                                   <NavLink
                                     to={child.href}
                                     className="flex items-center gap-3 rounded-md pl-12 pr-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-[#244855] hover:text-white"
@@ -229,7 +242,7 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
                   }
 
                   return (
-                    <li key={item.name}>
+                    <li key={item.id}>
                       <NavLink
                         to={item.href}
                         end={item.href === "/"}
@@ -244,17 +257,17 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
                 })}
             </ul>
           </div>
-          
+
           <Separator />
-          
-        
+
+
           <div>
             <h2 className="mb-2 px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Support
+              {t('sidebar.support', 'Support')}
             </h2>
             <ul className="space-y-1" role="list">
               {helpLinks.map((item) => (
-                <li key={item.name}>
+                <li key={item.id}>
                   <NavLink
                     to={item.href}
                     className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
@@ -271,9 +284,9 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
           <Separator />
 
           <div className="rounded-lg bg-muted p-4">
-            <h3 className="mb-2 text-sm font-semibold">Need Help?</h3>
+            <h3 className="mb-2 text-sm font-semibold">{t('sidebar.need_help', 'Need Help?')}</h3>
             <p className="mb-3 text-xs text-muted-foreground">
-              Contact our support team for assistance
+              {t('sidebar.contact_assist', 'Contact our support team for assistance')}
             </p>
             <p className="text-xs font-medium">📞 1800-111-XXXX</p>
             <p className="text-xs font-medium">✉️ support@gov.in</p>

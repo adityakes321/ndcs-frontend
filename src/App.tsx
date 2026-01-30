@@ -8,10 +8,12 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { NotificationProvider } from "@/contexts/NotificationContext";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { Suspense } from "react";
 import MajorAndNonMajorPorts from "./pages/MasterManagement/GroupA/Organizations";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
 import Verify2FA from "./pages/Verify2FA";
 import Dashboard from "./pages/Dashboard";
 import UserManagementMain from "./pages/UserManagement/UserManagement.Main";
@@ -38,7 +40,15 @@ import GroupE from "./pages/License Management/GroupE";
 const queryClient = new QueryClient();
 
 function AppRoutes() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      </div>
+    );
+  }
 
   return (
     <Routes>
@@ -54,6 +64,10 @@ function AppRoutes() {
       <Route
         path="/register"
         element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />}
+      />
+      <Route
+        path="/forgot-password"
+        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <ForgotPassword />}
       />
       <Route path="/verify-2fa" element={<Verify2FA />} />
 
@@ -99,7 +113,7 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/Master-Management/Non-Port-Organization" 
+        path="/Master-Management/Non-Port-Organization"
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -118,22 +132,22 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/License-Management/GroupA"
         element={
           <ProtectedRoute>
             <AppLayout>
-              <GroupA/>
+              <GroupA />
             </AppLayout>
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/License-Management/GroupB"
         element={
           <ProtectedRoute>
             <AppLayout>
-              <GroupB/>
+              <GroupB />
             </AppLayout>
           </ProtectedRoute>
         }
@@ -158,7 +172,7 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/Crew-Manning"
         element={
           <ProtectedRoute>
@@ -168,7 +182,7 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/Compliance-Inspection"
         element={
           <ProtectedRoute>
@@ -178,7 +192,7 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/Analytics-Reporting"
         element={
           <ProtectedRoute>
@@ -284,7 +298,13 @@ const App = () => (
             <TooltipProvider>
               <Toaster />
               <Sonner />
-              <AppRoutes />
+              <Suspense fallback={
+                <div className="flex h-screen w-screen items-center justify-center">
+                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+                </div>
+              }>
+                <AppRoutes />
+              </Suspense>
             </TooltipProvider>
           </NotificationProvider>
         </AuthProvider>
