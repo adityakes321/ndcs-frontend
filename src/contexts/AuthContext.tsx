@@ -48,12 +48,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const initAuth = async () => {
       try {
-        const accessToken = tokenUtils.getAccessToken();
-        if (accessToken) {
-          const response = await authService.getCurrentUser();
-          if (response && (response as any).success) {
-            setUser((response as any).data.user);
-          }
+        const response = await authService.getCurrentUser();
+        if (response && (response as any).success) {
+          setUser((response as any).data.user);
+        } else {
+          tokenUtils.removeTokens();
         }
       } catch (error) {
         console.error("Auth initialization failed:", error);
