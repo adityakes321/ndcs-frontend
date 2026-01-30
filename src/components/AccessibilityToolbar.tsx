@@ -26,39 +26,42 @@ export function AccessibilityToolbar() {
           <Contrast className="h-5 w-5" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
+      <DropdownMenuContent align="end" className="w-72">
         <DropdownMenuLabel>{t('common.accessibility_options', 'Accessibility Options')}</DropdownMenuLabel>
         <DropdownMenuSeparator />
 
         <div className="p-2">
-          <p className="mb-2 text-xs font-medium text-muted-foreground">{t('common.theme', 'Theme')}</p>
-          <div className="grid grid-cols-3 gap-2">
+          <p className="mb-2 text-xs font-medium text-muted-foreground">
+            {t("common.theme", "Theme")}
+          </p>
+          <div className="flex gap-2">
             <Button
               variant={theme === "light" ? "default" : "outline"}
               size="sm"
               onClick={() => setTheme("light")}
-              className="gap-2"
+              className="gap-2 flex-1 justify-center whitespace-nowrap"
             >
               <Sun className="h-4 w-4" />
-              {t('common.light', 'Light')}
+              {t("common.light", "Light")}
             </Button>
             <Button
               variant={theme === "dark" ? "default" : "outline"}
               size="sm"
               onClick={() => setTheme("dark")}
-              className="gap-2"
+              className="gap-2 flex-1 justify-center whitespace-nowrap"
             >
               <Moon className="h-4 w-4" />
-              {t('common.dark', 'Dark')}
+              {t("common.dark", "Dark")}
             </Button>
             <Button
               variant={theme === "high-contrast" ? "default" : "outline"}
               size="sm"
               onClick={() => setTheme("high-contrast")}
-              className="gap-2"
+              className="gap-2 flex-1 justify-center whitespace-nowrap text-xs"
+              aria-label={t("common.high_contrast", "High contrast theme")}
             >
               <Contrast className="h-4 w-4" />
-              {t('common.high_contrast', 'High')}
+              {t("common.high", "High")}
             </Button>
           </div>
         </div>
