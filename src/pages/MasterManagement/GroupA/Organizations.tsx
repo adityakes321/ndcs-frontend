@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import {
- Table,
+  Table,
   TableBody,
   TableCell,
   TableHead,
@@ -164,14 +164,30 @@ function Organizations() {
             setVisibleColumns={setVisibleColumns}
           />
 
-          <div className="rounded-md border border-gray-200 overflow-x-auto flex-1">
+          <div className="rounded-md border border-gray-200 overflow-x-auto flex-1 mt-4">
             <Table className="min-w-[800px]">
               <TableHeader className="bg-gray-50 dark:bg-slate-900 sticky top-0 z-10">
                 <TableRow>
-                  {visibleColumns.serialNo && <TableHead className="text-center">S.No</TableHead>}
-                  {visibleColumns.name && <TableHead className="text-center">Organization Name</TableHead>}
-                  {visibleColumns.status && <TableHead className="text-center">Status</TableHead>}
-                  {visibleColumns.actions && <TableHead className="text-center">Actions</TableHead>}
+                  {visibleColumns.serialNo && (
+                    <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">
+                      S.No
+                    </TableHead>
+                  )}
+                  {visibleColumns.name && (
+                    <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">
+                      Organization Name
+                    </TableHead>
+                  )}
+                  {visibleColumns.status && (
+                    <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">
+                      Status
+                    </TableHead>
+                  )}
+                  {visibleColumns.actions && (
+                    <TableHead className="text-center font-bold text-gray-900 dark:text-gray-100">
+                      Actions
+                    </TableHead>
+                  )}
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -193,10 +209,14 @@ function Organizations() {
                   paginatedOrgs.map((org, index) => (
                     <TableRow key={org._id}>
                       {visibleColumns.serialNo && (
-                        <TableCell className="text-center">{startIndex + index + 1}</TableCell>
+                        <TableCell className="text-center">
+                          {startIndex + index + 1}
+                        </TableCell>
                       )}
                       {visibleColumns.name && (
-                        <TableCell className="text-center">{org.organisation_name}</TableCell>
+                        <TableCell className="text-center">
+                          {org.organisation_name}
+                        </TableCell>
                       )}
 
                       {visibleColumns.status && (

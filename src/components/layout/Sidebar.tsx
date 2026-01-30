@@ -118,8 +118,7 @@ export function Sidebar({ isOpen, className }: SidebarProps) {
       name: t('sidebar.role_management', 'Role Management'),
       href: "/Role-Management",
       icon: FileText,
-      roles: ["end_user"],
-      id: "role_management"
+      roles: ["admin"],
     },
     {
       name: t('common.settings', 'Settings'),
