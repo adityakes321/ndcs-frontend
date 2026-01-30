@@ -8,6 +8,7 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { NotificationProvider } from "@/contexts/NotificationContext";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { Suspense } from "react";
 import MajorAndNonMajorPorts from "./pages/MasterManagement/GroupA/Organizations";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
@@ -171,7 +172,7 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/Crew-Manning"
         element={
           <ProtectedRoute>
@@ -181,7 +182,7 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/Compliance-Inspection"
         element={
           <ProtectedRoute>
@@ -191,7 +192,7 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-       <Route
+      <Route
         path="/Analytics-Reporting"
         element={
           <ProtectedRoute>
@@ -297,7 +298,13 @@ const App = () => (
             <TooltipProvider>
               <Toaster />
               <Sonner />
-              <AppRoutes />
+              <Suspense fallback={
+                <div className="flex h-screen w-screen items-center justify-center">
+                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+                </div>
+              }>
+                <AppRoutes />
+              </Suspense>
             </TooltipProvider>
           </NotificationProvider>
         </AuthProvider>
