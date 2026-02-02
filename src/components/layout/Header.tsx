@@ -1,4 +1,4 @@
-import { Bell, Menu, User, LogOut, Settings, Globe, Search } from "lucide-react";
+import { Bell, Menu, User, LogOut, Settings, Globe, Search, Fullscreen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -14,6 +14,7 @@ import { useNotifications } from "@/contexts/NotificationContext";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { AccessibilityToolbar } from "@/components/AccessibilityToolbar";
+import FullScreen from "../ui/FullScreen";
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -122,6 +123,7 @@ export function Header({ onMenuClick }: HeaderProps) {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+          <FullScreen/>
         </div>
       </div>
     </header>
