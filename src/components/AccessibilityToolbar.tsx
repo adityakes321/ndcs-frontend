@@ -8,7 +8,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useTheme } from "@/contexts/ThemeContext";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import { useTheme } from "@/contexts/ThemeContext"; 
 import { useTranslation } from "react-i18next";
 
 export function AccessibilityToolbar() {
@@ -21,11 +22,16 @@ export function AccessibilityToolbar() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t('common.accessibility_options', 'Accessibility options')}>
-          <Contrast className="h-5 w-5" />
-        </Button>
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" aria-label={t('common.accessibility_options', 'Accessibility options')}>
+              <Contrast className="h-5 w-5" />
+            </Button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="bottom">{t('common.accessibility_options', 'Accessibility options')}</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent align="end" className="w-72">
         <DropdownMenuLabel>{t('common.accessibility_options', 'Accessibility Options')}</DropdownMenuLabel>
         <DropdownMenuSeparator />

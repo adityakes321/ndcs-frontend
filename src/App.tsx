@@ -95,7 +95,7 @@ function AppRoutes() {
       <Route
         path="/profile"
         element={
-          <ProtectedRoute allowedRoles={["admin", "moderator"]}>
+          <ProtectedRoute>
             <AppLayout>
               <Profile />
             </AppLayout>
